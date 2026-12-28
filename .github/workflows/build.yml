@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - cv-editions
 
 # Use bash by default in all jobs
 defaults:
@@ -48,10 +49,16 @@ jobs:
         run: |
           make
           mkdir output
-          cp *.pdf output/
+          cp cv.pdf cv-standard.pdf cv-brief.pdf output/
+          for file in output/*.pdf; do test -s "$file"; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cv-editions
+          path: output/*.pdf
 
       - name: Push to gh-pages
-        if: success() && github.event_name == 'push'
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         # Don't use tags: https://julienrenaux.fr/2019/12/20/github-actions-security-risk/
         uses: peaceiris/actions-gh-pages@4f9cc6602d3f66b9c108549d475ec49e8ef4d45e
         with:
@@ -60,3 +67,4 @@ jobs:
           publish_branch: pdf
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
+
