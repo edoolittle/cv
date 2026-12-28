@@ -1,15 +1,18 @@
 # Rules for compiling the PDF from the LaTeX sources and displaying the output
 
-# The main source file
-TEX = $(wildcard *.tex)
+# Full CV and edition wrappers
+TEX = cv.tex cv-standard.tex cv-brief.tex
 # The PDF file
 PDF = $(patsubst %.tex,%.pdf,$(TEX))
 
 # Rules for building, opening, and cleaning the PDF output
+.PHONY: all show clean add status push pull commit
 all: $(PDF)
 
+cv-standard.pdf cv-brief.pdf: cv.tex
+
 %.pdf: %.tex
-	tectonic -X compile $< || pdflatex $<
+	tectonic -X compile $<
 
 show: $(PDF)
 	open $< &> /dev/null || cygstart $<
@@ -33,3 +36,4 @@ commit:
 
 clean:
 	rm -f $(PDF)
+
