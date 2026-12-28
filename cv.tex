@@ -1,12 +1,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% A clean template for an academic CV. This is a short summary version.
+% A clean template for an academic CV. One record, three editions.
 %
 % Uses tabularx to create two column entries (date and job/edu/citation).
 % Defines commands to make adding entries simpler.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[9pt,letterpaper]{article}
+\documentclass[10pt,letterpaper]{article}
 
 % Useful aliases
 \newcommand{\FNUniv}{First Nations University of Canada}
@@ -14,13 +14,25 @@
 
 
 % Identifying information
-\newcommand{\Title}{Curriculum Vit\ae\ Summary}
+% Compile cv.tex directly for the full record. Wrappers set the edition.
+\providecommand{\CVEdition}{3}
+\newcommand{\StandardPlus}[1]{#1}
+\newcommand{\FullOnly}[1]{#1}
+\newcommand{\Title}{Curriculum Vit\ae}
+\ifnum\CVEdition<3
+  \renewcommand{\FullOnly}[1]{}
+  \renewcommand{\Title}{Academic CV}
+\fi
+\ifnum\CVEdition=1
+  \renewcommand{\StandardPlus}[1]{}
+  \renewcommand{\Title}{Abbreviated CV}
+\fi
 \newcommand{\FirstName}{Edward}
 \newcommand{\MiddleName}{Jon}
 \newcommand{\LastName}{Doolittle}
 \newcommand{\Initials}{E}
 \newcommand{\MyName}{\FirstName\ \MiddleName\ \LastName}
-\newcommand{\Me}{\underline{\LastName, \Initials}}  % For citations
+\newcommand{\Me}{\underline{\LastName, \Initials.}}  % For citations
 \newcommand{\Email}{edoolittle@firstnationsuniversity.ca}
 \newcommand{\PersonalWebsite}{www.fnuniv.ca/academic/faculty/dr-edward-doolittle}
 \newcommand{\LabWebsite}{www.fnuniv.ca}
@@ -59,9 +71,8 @@
 \usepackage[sfdefault]{atkinson}
 \usepackage[ttdefault]{sourcecodepro}
 
-% Icon fonts
-\usepackage{fontawesome5}
-\usepackage{academicons}
+
+
 
 % Disable hyphenation
 \usepackage[none]{hyphenat}
@@ -93,7 +104,7 @@
 
 % Configure section titles
 \usepackage[nobottomtitles]{titlesec}
-\renewcommand{\bottomtitlespace}{.1\textheight}
+\renewcommand{\bottomtitlespace}{.16\textheight}
 
 % Fancy header configuration
 \usepackage{fancyhdr}
@@ -111,10 +122,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \geometry{%
-  margin=12.5mm,
+  margin=19mm,
   headsep=1mm,
   headheight=0mm,
-  footskip=5mm,
+  footskip=8mm,
   includehead=true,
   includefoot=true
 }
@@ -165,7 +176,7 @@
 \newcommand{\TablePad}{\vspace{-0.2cm}}
 \NewEnviron{EntriesTableDuration}{
 \TablePad
-\begin{tabularx}{\textwidth}{@{}p{0.10\textwidth}@{\hspace{0.02\textwidth}}p{0.88\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}@{\hspace{0.02\textwidth}}p{0.86\textwidth}@{}}
   \BODY
 \end{tabularx}
 \TablePad
@@ -179,18 +190,18 @@
 }
 
 % Macros to set the year and duration on the left column
-\newcommand{\Duration}[2]{\fontsize{10pt}{0}\selectfont \texttt{#1-#2}}
+\newcommand{\Duration}[2]{\fontsize{10pt}{0}\selectfont \texttt{#1\textendash{}#2}}
 \newcommand{\Pair}[2]{\fontsize{10pt}{0}\selectfont \texttt{#1,#2}}
 \newcommand{\Year}[1]{\fontsize{10pt}{0}\selectfont \texttt{#1}}
-\newcommand{\Ongoing}{on}
-\newcommand{\Future}{future}
+\newcommand{\Ongoing}{now}
+
 
 % Macros to add links and mark publications
-\newcommand{\DOI}[1]{doi:\href{https://doi.org/#1}{#1}}
-\newcommand{\Website}[1]{\href{https://#1}{#1}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{DOI}}
+\newcommand{\Website}[1]{\href{https://#1}{\ensuremath{\nearrow}}}
 \newcommand{\Preprint}[1]{Preprint: \href{https://doi.org/#1}{#1}}
-\newcommand{\GitHub}[1]{\faGithub{} \href{https://github.com/#1}{#1}}
-\newcommand{\Data}[1]{\faChartBar{} doi:\href{https://doi.org/#1}{#1}}
+\newcommand{\GitHub}[1]{\href{https://github.com/#1}{#1}}
+\newcommand{\Data}[1]{\href{https://doi.org/#1}{DOI}}
 \newcommand{\MYhref}[3][darkblue]{\href{#2}{\color{#1}{#3}}}
 
 % Define command to insert month name and year as date
@@ -234,10 +245,11 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
+\raggedright
 
 \begin{minipage}[t]{0.5\textwidth}
   {\fontsize{20pt}{0}\selectfont\MyName}
-\end{minipage}
+\end{minipage}%
 \begin{minipage}[t]{0.5\textwidth}
   \begin{flushright}
     \Title{}
@@ -250,12 +262,12 @@
   \\
   Email: \href{mailto:\Email}{\Email}
   \\
-  Website: \Website{\PersonalWebsite}
+  Website: \href{https://\PersonalWebsite}{Faculty profile}
   %\\
   %Research Group: \Website{\LabWebsite}
   \\
-  Latest CV: \Website{github.com/edoolittle/cv/raw/pdf/cv.pdf}
-\end{minipage}
+  \href{https://github.com/edoolittle/cv/raw/pdf/cv.pdf}{Comprehensive CV and impact bibliography}
+\end{minipage}%
 \begin{minipage}[t]{0.55\textwidth}
   \begin{flushright}
   Professor of Mathematics
@@ -270,159 +282,42 @@
 \vspace{0.3cm}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Current Professional Appointments}
 
+I study how Indigenous knowledge systems inform mathematics and its teaching.
+My work connects the analysis of games and designs with questions about
+place, language and learning in STEM education. I also develop resources
+for teaching calculus and work with mathematicians and educators on
+reconciliation in mathematics.
+
+\section{Current Appointments}
 \begin{EntriesTableDuration}
   \Duration{2026}{\Ongoing} & \textbf{Professor of
     Mathematics}, \MYhref{https://www.fnuniv.ca}{\FNUniv}\
-  \Website{www.fnuniv.ca} %
+   %
   \\ %
   \Duration{2024}{\Ongoing} & \textbf{Associate Dean, Research and
     Graduate Programs}, \MYhref{https://www.fnuniv.ca}{\FNUniv}\
-  \Website{www.fnuniv.ca} %
+   %
 \end{EntriesTableDuration}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Previous Professional Appointments}
-
-\begin{EntriesTableDuration}
-  \Duration{2024}{2025} & \textbf{Co-chair (Indigenous Research)},
-  \MYhref{https://www.uregina.ca/research/office-research-services/human-research/index.html}{Research
-    Ethics Board}, \MYhref{https://www.uregina.ca}{\UofR}\
-  \Website{www.uregina.ca} %
-  \\ %
-  \Duration{2011}{2014} & \textbf{Department Head}, Department of
-  Science, \MYhref{https://www.fnuniv.ca}{\FNUniv}
-  % \Website{www.fnuniv.ca}
-  \\ %
-  \Duration{2009}{2026} & \textbf{Associate Professor of Mathematics},
-  \MYhref{https://www.fnuniv.ca}{\FNUniv}\ \Website{www.fnuniv.ca}
-  \\ %
-  \Duration{2005}{2008} & \textbf{Assistant Professor of Mathematics},
-  \MYhref{https://www.uregina.ca}{\UofR}\ \Website{www.uregina.ca}
-  \\ %
-  \Duration{2003}{2009} & \textbf{Assistant Professor of Mathematics},
-  \MYhref{https://www.fnuniv.ca}{\FNUniv}\ \Website{www.fnuniv.ca}
-  \\ %
-  \Duration{2002}{2005} & \textbf{Department Head}, Department of
-  Science, SIFC and \MYhref{https://www.fnuniv.ca}{\FNUniv}
-  % \Website{www.fnuniv.ca}
-  \\ %
-  \Duration{2001}{2003} & \textbf{Assistant Professor of Mathematics},
-  \MYhref{https://www.fnuniv.ca/about-us/}{Saskatchewan
-    Indian Federated College (SIFC)}
-\end{EntriesTableDuration}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Leadership and Involvement}
-
-\begin{EntriesTableDuration}
-  \Duration{2026}{\Ongoing} & \textbf{Chair},
-  \MYhref{https://www.pims.math.ca/people/committees/indigenous-engagement-committee}{Indigenous
-    Engagement Committee}, \MYhref{https://www.pims.math.ca/}{Pacific
-    Institute for the Mathematical Sciences (PIMS)} %
-  \newline %
-  \Website{www.pims.math.ca/people/committees/indigenous-engagement-committee} %
-  \\ %
-  \Duration{2025}{\Ongoing} & \textbf{Board Member},
-  \MYhref{https://www.pims.math.ca/people/board}{Board of Directors},
-  \MYhref{https://www.pims.math.ca/}{Pacific Institute for the
-    Mathematical Sciences (PIMS)} %
-  \newline %
-  \Website{www.pims.math.ca/people/board} %
-  \\ %
-  \Duration{2023}{\Ongoing} & \textbf{Chair},
-  \MYhref{https://cms.math.ca/about-the-cms/governance/committees/\#rmc}{Mathematics
-    and Reconciliation Committee},
-  \MYhref{https://cms.math.ca/}{Canadian Mathematical Society (CMS)} %
-  \newline %
-  \Website{cms.math.ca/about-the-cms/governance/committees/\#rmc} %
-  \\ %
-  \Duration{2022}{\Ongoing} & \textbf{Executive Member},
-  \MYhref{https://carmamaths.org/}{Computer-Assisted Research
-    Mathematics and its Applications (CARMA)}, Australia %
-  \Website{carmamaths.org/people/}
-  \\ %
-  \Duration{2022}{\Ongoing} & \textbf{Committee Member},
-  \MYhref{https://www.fields.utoronto.ca/sites/default/files/Fields
-    Institute Annual Report 2021-22.pdf\#page=36}{Equity, Diversity and
-    Inclusion Advisory Committee},
-  \MYhref{http://www.fields.utoronto.ca/}{Fields Institute for
-    Research in Mathematical Sciences (Fields)}
-  \Website{www.fields.utoronto.ca} %
-  \\ %
-  \Duration{2018}{\Ongoing} & \textbf{Trustee},
-  \MYhref{https://www.urfa.ca/committees/trust-fund}{Trust Fund
-    Committee}, \MYhref{https://www.urfa.ca}{University of Regina
-    Faculty Association} %
-  %\newline %
-  \Website{urfa.ca/committees/trust-fund} %
-  \\ %
-  \Duration{2020}{2026} & \textbf{Board Member},
-  \MYhref{https://www.birs.ca/about/governance/scientific-management/Equity-Diversity-Inclusion-Board}{Equity,
-    Diversity and Inclusion Advisory Board},
-  \MYhref{https://www.birs.ca}{Banff International Research Station (BIRS)}
-  \Website{www.birs.ca/about/governance/scientific-management/Equity-Diversity-Inclusion-Board/current-members-EDIB} %
-  \\ %
-  \Duration{2019}{2025} & \textbf{Judge}, National Judging Team,
-  \MYhref{https://youthscience.ca}{Youth Science Canada (YSC)}
-  \Website{youthscience.ca} %
-\end{EntriesTableDuration}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Education}
-
-\begin{EntriesTableDuration}
-  \Duration{1992}{1997} & \textbf{PhD in Mathematics},
-  \MYhref{https://www.utoronto.ca}{University of Toronto}
-  \Website{www.utoronto.ca} %
-  %\newline %
-  %\textbf{Thesis:} A Parametrix for Stable Step Two Hypoelliptic
-  %Partial Differential Operators \textbf{Advisor:}
-  %\MYhref{https://www.mathgenealogy.org/id.php?id=15110}{Peter
-  %  Greiner} %
-  \newline %
-  \Website{utoronto.scholaris.ca/server/api/core/bitstreams/a6c7bee0-0bce-49dd-8044-e0695623a0dc/content}
-  \\ %
-  \Duration{1990}{1992} & \textbf{MSc in Mathematics},
-  \MYhref{https://www.utoronto.ca}{University of Toronto},
-  \Website{www.utoronto.ca} %
-  \\ %
-  \Duration{1985}{1990} & \textbf{BSc in Mathematics},
-  \MYhref{https://www.utoronto.ca}{University of Toronto},
-  \Website{www.utoronto.ca} %
-\end{EntriesTableDuration}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Indigenous Identity}
-
-\begin{EntriesTableYear}
-  & I am a \textbf{Status Indian}, member of the \textbf{Lower Mohawk}
-  band of \textbf{Six Nations}.
-\end{EntriesTableYear}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Fellowships and Awards}
-
+\section{Honours and Awards}
 \begin{EntriesTableYear}
   \Year{2026} &
   \MYhref{https://www.saskatchewan.ca/government/heritage-honours-and-awards/lieutenant-governors-post-secondary-teaching-award}{\textbf{Lieutenant Governor's Post-Secondary Teaching Award}} (Innovative Teaching Award) %
-  \newline %
   \Website{www.saskatchewan.ca/government/heritage-honours-and-awards/lieutenant-governors-post-secondary-teaching-award}
   \\ %
   \Year{2024} &
   \MYhref{https://cms.math.ca/awards/fellows-of-the-cms/}{\textbf{Fellow}}
   of the \MYhref{https://cms.math.ca}{Canadian Mathematical Society} %
-  \newline %
   \Website{cms.math.ca/news-item/canadian-mathematical-societys-2024-class-of-fellows-announced/} %
   \\ %
   \Year{2023} &
-  \MYhref{cms.math.ca/awards/adrien-pouliot-award/}{\textbf{Adrien
+  \MYhref{https://cms.math.ca/awards/adrien-pouliot-award/}{\textbf{Adrien
       Pouliot Award}}, \MYhref{https://cms.math.ca}{Canadian
     Mathematical Society} %
-  \newline %
   \Website{cms.math.ca/news-item/dr-edward-doolittle-named-the-2023-adrien-pouliot-award-recipient/}
   %\Website{cms.math.ca/awards/adrien-pouliot-award/} %
+\StandardPlus{%
   \\ %
   \Year{1992} &
   \MYhref{https://www.gg.ca/en/honours/governor-generals-awards/governor-generals-academic-medal}{\textbf{Governor
@@ -435,36 +330,142 @@
   %  Competition} %
   %\newline %
   %\Website{kskedlaya.org/putnam-archive/putnam1987results.html} %
+}%
 \end{EntriesTableYear}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Grants}
-
+\section{Education}
 \begin{EntriesTableDuration}
-  \Year{2027} &
-  \MYhref{https://www.birs.ca/event/27w5848}{\textbf{Mathematics
-      Bundle}}.  \MYhref{https://www.birs.ca}{Banff International
-    Research Station (BIRS)} workshop
-  \MYhref{https://www.birs.ca/event/27w5848}{27w5848}.  %
-  \newline %
-  \Florence{} (Organizer), \Me{}, \Betty{}
-  \Website{www.birs.ca/event/27w5848} %
+  \Duration{1992}{1997} & \textbf{PhD in Mathematics},
+  \MYhref{https://www.utoronto.ca}{University of Toronto}
+   %
+  %\newline %
+  %\textbf{Thesis:} A Parametrix for Stable Step Two Hypoelliptic
+  %Partial Differential Operators \textbf{Advisor:}
+  %\MYhref{https://www.mathgenealogy.org/id.php?id=15110}{Peter
+  %  Greiner} %
+  \href{https://utoronto.scholaris.ca/server/api/core/bitstreams/a6c7bee0-0bce-49dd-8044-e0695623a0dc/content}{Thesis}
   \\ %
+  \Duration{1990}{1992} & \textbf{MSc in Mathematics},
+  \MYhref{https://www.utoronto.ca}{University of Toronto} %
+\StandardPlus{%
+  \\ %
+  \Duration{1985}{1990} & \textbf{BSc in Mathematics},
+  \MYhref{https://www.utoronto.ca}{University of Toronto} %
+}%
+\end{EntriesTableDuration}
+
+\section{Indigenous Identity}
+\begin{EntriesTableYear}
+  & I am a \textbf{Status Indian}, member of the \textbf{Lower Mohawk}
+  band of \textbf{Six Nations}.
+\end{EntriesTableYear}
+
+\section{Academic Leadership}
+\begin{EntriesTableDuration}
+  \Duration{2026}{\Ongoing} & \textbf{Chair},
+  \MYhref{https://www.pims.math.ca/people/committees/indigenous-engagement-committee}{Indigenous
+    Engagement Committee}, \MYhref{https://www.pims.math.ca/}{Pacific
+    Institute for the Mathematical Sciences (PIMS)} %
+  \Website{www.pims.math.ca/people/committees/indigenous-engagement-committee} %
+  \\ %
+  \Duration{2025}{\Ongoing} & \textbf{Board Member},
+  \MYhref{https://www.pims.math.ca/people/board}{Board of Directors},
+  \MYhref{https://www.pims.math.ca/}{Pacific Institute for the
+    Mathematical Sciences (PIMS)} %
+  \Website{www.pims.math.ca/people/board} %
+  \\ %
+  \Duration{2023}{\Ongoing} & \textbf{Chair},
+  \MYhref{https://cms.math.ca/about-the-cms/governance/committees/\#rmc}{Mathematics
+    and Reconciliation Committee},
+  \MYhref{https://cms.math.ca/}{Canadian Mathematical Society (CMS)} %
+  \Website{cms.math.ca/about-the-cms/governance/committees/\#rmc} %
+\StandardPlus{%
+  \\ %
+  \Duration{2022}{\Ongoing} & \textbf{Executive Member},
+  \MYhref{https://carmamaths.org/}{Computer-Assisted Research
+    Mathematics and its Applications (CARMA)}, Australia %
+  \Website{carmamaths.org/people/}
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2022}{\Ongoing} & \textbf{Committee Member},
+  \MYhref{https://www.fields.utoronto.ca/sites/default/files/Fields
+    Institute Annual Report 2021-22.pdf\#page=36}{Equity, Diversity and
+    Inclusion Advisory Committee},
+  \MYhref{http://www.fields.utoronto.ca/}{Fields Institute for
+    Research in Mathematical Sciences (Fields)}
+  \Website{www.fields.utoronto.ca} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2018}{\Ongoing} & \textbf{Trustee},
+  \MYhref{https://www.urfa.ca/committees/trust-fund}{Trust Fund
+    Committee}, \MYhref{https://www.urfa.ca}{University of Regina
+    Faculty Association} %
+  %\newline %
+  \Website{urfa.ca/committees/trust-fund} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2020}{2026} & \textbf{Board Member},
+  \MYhref{https://www.birs.ca/about/governance/scientific-management/Equity-Diversity-Inclusion-Board}{Equity,
+    Diversity and Inclusion Advisory Board},
+  \MYhref{https://www.birs.ca}{Banff International Research Station (BIRS)}
+  \Website{www.birs.ca/about/governance/scientific-management/Equity-Diversity-Inclusion-Board/current-members-EDIB} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2019}{2025} & \textbf{Judge}, National Judging Team,
+  \MYhref{https://youthscience.ca}{Youth Science Canada (YSC)}
+  \Website{youthscience.ca} %
+}%
+\end{EntriesTableDuration}
+
+\ifnum\CVEdition>1
+\section{Previous Professional Appointments}
+\begin{EntriesTableDuration}
+  \Duration{2024}{2025} & \textbf{Co-chair (Indigenous Research)},
+  \MYhref{https://www.uregina.ca/research/office-research-services/human-research/index.html}{Research
+    Ethics Board}, \MYhref{https://www.uregina.ca}{\UofR}\
+   %
+  \\ %
+  \Duration{2011}{2014} & \textbf{Department Head}, Department of
+  Science, \MYhref{https://www.fnuniv.ca}{\FNUniv}
+  % 
+  \\ %
+  \Duration{2009}{2026} & \textbf{Associate Professor of Mathematics},
+  \MYhref{https://www.fnuniv.ca}{\FNUniv}\ 
+  \\ %
+  \Duration{2005}{2008} & \textbf{Assistant Professor of Mathematics},
+  \MYhref{https://www.uregina.ca}{\UofR}\ 
+  \\ %
+  \Duration{2003}{2009} & \textbf{Assistant Professor of Mathematics},
+  \MYhref{https://www.fnuniv.ca}{\FNUniv}\ 
+  \\ %
+  \Duration{2002}{2005} & \textbf{Department Head}, Department of
+  Science, SIFC and \MYhref{https://www.fnuniv.ca}{\FNUniv}
+  % 
+  \\ %
+  \Duration{2001}{2003} & \textbf{Assistant Professor of Mathematics},
+  \MYhref{https://www.fnuniv.ca/about-us/}{Saskatchewan
+    Indian Federated College (SIFC)}
+\end{EntriesTableDuration}
+\fi
+
+\section{Research Interests}
+Indigenous mathematics and mathematics education, mathematical games,
+place-based STEM education, data structures and mathematical analysis.
+
+\section{Research Funding}
+\smallskip Amounts refer to project totals. PI = principal investigator. NPI = nominated principal investigator.\par\medskip
+\begin{EntriesTableDuration}
   \Duration{2026}{2027} &
   \textbf{North-South Dialogues of Knowledge: A First Gathering to Build a Transnational Indigenous Research Agenda in the Americas}.  \MYhref{https://sshrc-crsh.canada.ca/en.aspx}{Social Sciences and
     Humanities Research Council (SSHRC)} Institutional Connection
   Grant %
   \newline %
-  V\'asquez, J (Project Director), Sterzuk, A, \Me{}, et.~al. (\textbf{\$25,000 over 1 year}) %
-  \\ %
-  \Year{2026} &
-  \MYhref{https://www.birs.ca/event/26w5629}{\textbf{Mathematics
-      Bundle}}.  \MYhref{https://www.birs.ca}{Banff International
-    Research Station (BIRS)} workshop
-  \MYhref{https://www.birs.ca/event/26w5629}{26w5629}.  %
-  \newline %
-  \Florence{} (Organizer), \Me{}, \Betty{}
-  \Website{www.birs.ca/event/26w5629} %
+  V\'asquez, J (Project Director), Sterzuk, A, \Me{}, et~al. (\textbf{\$25,000 over 1 year}) %
+\StandardPlus{%
   \\ %
   \Duration{2026}{2027} &
   \MYhref{https://sshrc-crsh.canada.ca/en/competition-results/award-recipients/2025/indigenous-capacity-and-leadership-in-research-connection-grants.aspx\#wb-auto-4}{\textbf{In
@@ -474,9 +475,10 @@
   \MYhref{https://sshrc-crsh.canada.ca/en/funding/opportunities/joint-initiatives/2025/indigenous-capacity-leadership-research/competition.aspx}{Indigenous
     Capacity and Leadership in Research Connection Grant}.  %
   \newline %
-  Fiddler-Potter, M (Project Director), \Me{}, et.~al. (\textbf{\$50,000 over 1 year}) %
-  \newline %
+  Fiddler-Potter, M (Project Director), \Me{}, et~al. (\textbf{\$50,000 over 1 year}) %
   \Website{www.fnuniv.ca/events/ethics-in-our-own-voices/} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2025}{2027} & \textbf{2025 Rapid Research Response and
     Wildfires with Indigenous Evacuees}.
@@ -487,11 +489,12 @@
     Peoples' Health (IIPH)},
   \MYhref{https://cihr-irsc.gc.ca/e/193.html}{Canadian Institutes of
     Health Research (CIHR)} %
-  \newline %
   \Website{webapps.cihr-irsc.gc.ca/decisions/p/project\_details.html?applId=535934\&lang=en} %
   \newline %
-  Henry, R (NPI), Campbell, L (PI), \Me{} (PI), et.~al. (\textbf{\$1.5
+  Henry, R (NPI), Campbell, L (PI), \Me{} (PI), et~al. (\textbf{\$1.5
     million over 18 months}) %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2025}{2026} & \textbf{Natural Language Processing of the
     Indigenous Languages of Saskatchewan}.
@@ -504,6 +507,7 @@
   \newline %
   \Me{} (PA), Dosselmann, R, Wolvengrey, A (\textbf{\$110,000 over 1
     year}) %
+}%
   \\ %
   \Duration{2025}{2027} &
   \MYhref{https://www.humanitiesresearch.org/profile-dr-edward-doolittle/}{\textbf{Word
@@ -515,15 +519,7 @@
   \newline %
   \Me{} (PI). (\textbf{\$5,000 over 2 years})
   \Website{www.humanitiesresearch.org/profile-dr-edward-doolittle/} %
-  \\ %
-  \Year{2025} &
-  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{\textbf{The
-      Math Bundle}}.  \MYhref{https://www.birs.ca}{Banff International
-    Research Station (BIRS)} workshop
-  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{25w5472}.  %
-  \newline %
-  \Me{} (Organizer), \Florence{}, \Betty{}
-  \Website{www.birs.ca/events/2025/5-day-workshops/25w5472} %
+\StandardPlus{%
   \\ %
   \Duration{2024}{2030} &
   \MYhref{https://www.prairierelationality.ca/initiatives/cair}{\textbf{Critical
@@ -534,9 +530,10 @@
     Grant}.
   \Website{www.prairierelationality.ca/cair-meet-our-team-co-applicants} %
   \newline %
-  \Shalene{} (PI), et.~al., \Me{}, et.~al. (\textbf{\$2.5 million over 6
+  \Shalene{} (PI), et~al., \Me{}, et~al. (\textbf{\$2.5 million over 6
     years}) %
   % \Website{www.sshrc-crsh.gc.ca/results-resultats/recipients-recipiendaires/2023/pg-sp-eng.aspx}
+}%
   \\ %
   \Duration{2024}{2029} &
   \MYhref{https://webapps.cihr-irsc.gc.ca/decisions/p/project\_details.html?applId=507374\&lang=en}{\textbf{SK-NEIHR:
@@ -552,7 +549,7 @@
   %\newline % 
   \Website{research-groups.usask.ca/sk-neihr/index.php} %
   \newline %
-  Henry, R (NPI), Campbell, L (PI), \Me{} (PI), et.~al.
+  Henry, R (NPI), Campbell, L (PI), \Me{} (PI), et~al.
   (\textbf{\$5.575 million over 5 years}) %
   \\ %
   \Duration{2024}{2026} & \textbf{The Mathematics of Indigenous
@@ -560,7 +557,7 @@
   \MYhref{https://www.fnuniv.ca/academic/research-office/fnuniv-board-of-governors-research-awards/}{Board
     of Governors Research Award}. %
   \newline %
-  \Me{} (PA), \Shaun{}. (\textbf{\$5000 over 2 years}) %
+  \Me{} (PA), \Shaun{}. (\textbf{\$5,000 over 2 years}) %
   \\ %
   \Duration{2023}{2028} & \textbf{Mathematics Education for STEM as
     Place}.  \MYhref{https://sshrc-crsh.canada.ca/en.aspx}{Social
@@ -571,6 +568,7 @@
   \newline %
   \Cynthia{} (PI), \Me{}, \Florence{}, \Jennifer{} (\textbf{\$360,000
     over 5 years}) %
+\StandardPlus{%
   \\ %
   \Duration{2022}{2027} & \MYhref{https://www.birs.ca}{\textbf{Banff
       International Research Station}}.
@@ -586,17 +584,8 @@
   % \newline %
   % \Website{www.nserc-crsng.gc.ca/ase-oro/Details-Detailles\_eng.asp?id=758456} %
   % \Website{www.nserc-crsng.gc.ca/NSERC-CRSNG/FundingDecisions-DecisionsFinancement/ResearchGrants-SubventionsDeRecherche/ResultsGSCDetail-ResultatsCSSDetails\_eng.asp?Year=2022\&GSC=1625}
-  \\ %
-  \Year{2013} &
-  \MYhref{https://www.birs.ca/events/2013/5-day-workshops/13w5120}{\textbf{Understanding
-      Relationships between Aboriginal Knowledge Systems, Wisdom
-      Traditions, and Mathematics: Research Possibilities}}.
-  \MYhref{https://www.birs.ca}{Banff International Research Station
-  (BIRS)} workshop
-  \MYhref{https://www.birs.ca/events/2013/5-day-workshops/13w5120}{13w5120}.
-  \newline %
-  \Me{}, \Florence{}
-  \Website{www.birs.ca/events/2013/5-day-workshops/13w5120} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2010}{2012} & \textbf{Creating a Research Network to
     Develop an Understanding of Relationships between Aboriginal
@@ -614,6 +603,8 @@
   % \Website{www.outil.ost.uqam.ca/crsh/Detail.aspx?Cle=78132\&Langue=2} %
   % this web site is http only
   \href{http://www.outil.ost.uqam.ca/CRSH/Detail.aspx?Cle=87003\&Langue=2}{http://www.outil.ost.uqam.ca/CRSH/Detail.aspx?Cle=87003\&Langue=2}
+}%
+\StandardPlus{%
   \\ %
   \Year{2008} & \textbf{MATH 104/105 Development of Online Calculus}.  %
   %\newline %
@@ -623,7 +614,7 @@
   \MYhref{https://www.saskatchewan.ca/government}{Government of
     Saskatchewan}. %
   \newline %
-  Herman, Allen (PI) \& \Me{}. (\textbf{\$30,000}) %
+  Herman, Allen (PI) \& \Me{} (\textbf{\$30,000}) %
   % \\
   % % I was collab not coapp ... not worth mentioning
   % \Duration{2005}{2010} & \textbf{Understanding the Dynamics of Risk and
@@ -634,6 +625,8 @@
   % Robinson, G. (PI), et. al. \& \Me{} (Collaborator)
   % (\$1,000,000 over 5 years)
   % \Website{www.nserc-crsng.gc.ca/ase-oro/index\_eng.asp?new}
+}%
+\StandardPlus{%
   \\ %
   \Year{2004} & \textbf{Understanding the relationships between
     teacher training, science and technology instruction in elementary
@@ -645,10 +638,12 @@
     Research Grant}. %
   \newline %
   Engemann, J (PI), Brindle, I (co-PI), \Me{} (co-PI),
-  et.~al.  (\textbf{\$25,000}) %
+  et~al.  (\textbf{\$25,000}) %
   \newline % 
   % this web site is http only
   \href{http://www.outil.ost.uqam.ca/CRSH/Detail.aspx?Cle=33065\&Langue=2}{http://www.outil.ost.uqam.ca/CRSH/Detail.aspx?Cle=33065\&Langue=2}
+}%
+\StandardPlus{%
   \\ %
   \Year{2002} & \textbf{Provide infrastructure for academic research
     facility for Aboriginal environmental, health research and
@@ -656,201 +651,189 @@
     Foundation for Innovation (CFI)}
   \MYhref{https://app.dimensions.ai/details/grant/grant.6762100}{grant
     number 5750}. %
-  \newline %
   \Website{www.innovation.ca/projects-results/funded-projects-dashboard?keywords=Doolittle\#!list-view}
   \newline %
-  \Me{} (PI), Chapco, W, Fuller, N, et.~al.  (\textbf{\$351,924}) %
+  \Me{} (PI), Chapco, W, Fuller, N, et~al.  (\textbf{\$351,924}) %
+}%
+\StandardPlus{%
   \\ %
   \Duration{1991}{1995} &
   \MYhref{https://www.nserc-crsng.gc.ca/students-etudiants/pg-cs/bellandpostgrad-belletsuperieures_eng.asp}{\textbf{NSERC
       Postgraduate Scholarship}} (\textbf{\$56,000 over 4 years}) %
-  \newline %
   \Website{www.nserc-crsng.gc.ca/ase-oro/index\_eng.asp?new} %
+}%
 \end{EntriesTableDuration}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Supervision}
-
+\ifnum\CVEdition>1
+\section{Supported Workshops}
 \begin{EntriesTableDuration}
-  %\Duration{2025}{2026} & Varvara Maliutina, Honours BSc in Computer
-  %Science and Mathematics \MYhref{https://www.fnuniv.ca}{First Nations
-  %  University of Canada} (\textbf{Co-supervisor}) %
-  %\\ %
-  \Duration{2026}{\Ongoing} & Layne Burns, PhD in Mathematics,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Co-supervisor}) %
-  \\ %
-  \Duration{2024}{2026} & Layne Burns, MSc in Mathematics,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Co-supervisor}) %
-  \\ %
-  \Duration{2024}{2026} & Whitney Ogle, MA in Indigenous
-  Education, \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Committee Member}) %
-  \\ %
-  \Duration{2023}{2024} & Layne Burns,
-  \MYhref{https://www.nserc-crsng.gc.ca}{Natural Sciences and
-    Engineering Research Council (NSERC)}
-  \MYhref{https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp}{Undergraduate
-    Student Research Award (USRA)} in Mathematics,
-  \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}
-  (\textbf{Supervisor}) %
-  \\ %
-  \Duration{2023}{\Ongoing} & John Porrit, PhD in Mathematics
-  Education, \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Co-supervisor}) %
-  \\ %
-  \Duration{2023}{\Ongoing} & Ehdaa Matia, PhD in Mathematics
-  Education, \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Committee Member}) %
-  \\ %
-  \Duration{2022}{2023} & Shana Graham, Postdoctoral Fellowship,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Co-supervisor}) %
-  \\ %
-  \Year{2022} & Myron Medina, PhD in Curriculum Studies,
-  \MYhref{https://www.ubc.ca}{University of British Columbia}
-  (\textbf{External Examiner}) %
+  \Year{2027} &
+  \MYhref{https://www.birs.ca/event/27w5848}{\textbf{Mathematics
+      Bundle}}.  \MYhref{https://www.birs.ca}{Banff International
+    Research Station (BIRS)} workshop
+  \MYhref{https://www.birs.ca/event/27w5848}{27w5848}.  %
   \newline %
-  \Website{open.library.ubc.ca/media/download/pdf/24/1.0421274/4} %
+  \Florence{} (Organizer), \Me{}, \Betty{}
+  \Website{www.birs.ca/event/27w5848} %
   \\ %
-  \Duration{2020}{2026} & Tannen Acoose, PhD in Statistics,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Committee Member}) %
+  \Year{2026} &
+  \MYhref{https://www.birs.ca/event/26w5629}{\textbf{Mathematics
+      Bundle}}.  \MYhref{https://www.birs.ca}{Banff International
+    Research Station (BIRS)} workshop
+  \MYhref{https://www.birs.ca/event/26w5629}{26w5629}.  %
   \newline %
-  \Website{uregina.scholaris.ca/items/1aea93ca-b5a5-4655-b408-c6f02c96abc8} %
+  \Florence{} (Organizer), \Me{}, \Betty{}
+  \Website{www.birs.ca/event/26w5629} %
   \\ %
-  \Year{2018} & Vanessa Braun, MA in Curriculum and Instruction,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{External Examiner}) %
+  \Year{2025} &
+  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{\textbf{The
+      Math Bundle}}.  \MYhref{https://www.birs.ca}{Banff International
+    Research Station (BIRS)} workshop
+  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{25w5472}.  %
   \newline %
-  \Website{ourspace.uregina.ca/server/api/core/bitstreams/17ba3eee-6a3b-40aa-add6-4fe95b865431/content} %
+  \Me{} (Organizer), \Florence{}, \Betty{}
+  \Website{www.birs.ca/events/2025/5-day-workshops/25w5472} %
   \\ %
-  \Duration{2017}{2020} & Shana Graham, PhD in Education,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Committee Member}) %
+  \Year{2013} &
+  \MYhref{https://www.birs.ca/events/2013/5-day-workshops/13w5120}{\textbf{Understanding
+      Relationships between Aboriginal Knowledge Systems, Wisdom
+      Traditions, and Mathematics: Research Possibilities}}.
+  \MYhref{https://www.birs.ca}{Banff International Research Station
+  (BIRS)} workshop
+  \MYhref{https://www.birs.ca/events/2013/5-day-workshops/13w5120}{13w5120}.
   \newline %
-  \Website{ourspace.uregina.ca/server/api/core/bitstreams/8facba27-f8f1-4d29-b47b-e0d2e7634000/content} %
-  \\ %
-  \Duration{2012}{2017} & Tannen Acoose, MSc in Mathematics,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Co-supervisor}) %
-  \newline %
-  \Website{ourspace.uregina.ca/server/api/core/bitstreams/8fe04ddf-4683-467a-837c-220914dcacc0/content} %
-  \\ %
-  \Duration{2003}{2005} & Meseret Bowden, MSc in Mathematics,
-  \MYhref{https://www.uregina.ca}{University of Regina}
-  (\textbf{Supervisor}) %
-  %\newline
-  %\Website{www.uregina.ca/science/mathstat/research/student-theses.html}
+  \Me{}, \Florence{}
+  \Website{www.birs.ca/events/2013/5-day-workshops/13w5120} %
 \end{EntriesTableDuration}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Papers in Refereed Journals}
-
+\section{Refereed Journal Articles}
 \begin{EntriesTableYear}
-  \Future & Lemon, M., Thom, J.-S., \Me{}., Glanfield, F., \& Nicol,
-  C.  Reimagining STEM as Relational, Animate, Sacred Place.
-  \textit{Canadian Journal of Environmental Education}.  Submitted. %
-  \\ %
-  \Future & Lemon, M., Thom, J.~S., \Me{}., Glanfield, F., \& Nicol,
-  C.  Time, place, and learning STEM as place.  \textit{Journal of
-    Curriculum Studies}.  Revised and submitted. %
-  \\ %
-  \Future & \Me{}., \& Burns, L. Analysis of a Game Like the Peach
-  Stone Bowl Game.  In preparation. %
-  \\ %
-  \Year{2026} & Dosselmann, R., \Me{}., \& Tayal, V. (2026).
+  \Year{2026} & Dosselmann, R., \Me{}, \& Tayal, V. (2026).
   Quipu Data Structure.  \textit{Computer and Information Science},
   \textit{19}(1), p47.  \DOI{10.5539/cis.v19n1p47} %
   \\ %
-  \Year{2023} & Nicol, C., Thom, J.~S., \Me{}., Glanfield, F., \&
+  \Year{2023} & Nicol, C., Thom, J.~S., \Me{}, Glanfield, F., \&
   Ghostkeeper, E.  (2023) Mathematics education for STEM as place.
   \textit{ZDM --- Mathematics Education}, \textit{55}(7), 1231--1242.
   \DOI{10.1007/s11858-023-01498-z}
-  \\
+\StandardPlus{%
+  \\ %
   \Year{2022} & Adusei, K. K., Ng, K. T. W., Karimi, N., Mahmud,
-  T. S., \& \Me{}. (2022).  Modeling of municipal waste disposal
+  T. S., \& \Me{} (2022).  Modeling of municipal waste disposal
   behaviors related to meteorological seasons using recurrent neural
   network LSTM models.  \textit{Ecological Informatics}, \textit{72},
   101925. \DOI{10.1016/j.ecoinf.2022.101925}
-  \\
-  \Year{2020} & Leung, F.-S., Radzimski, V., \& \Me{}. (2020).
+}%
+  \\ %
+  \Year{2020} & Leung, F.-S., Radzimski, V., \& \Me{} (2020).
   Reimagining Authentic Mathematical Tasks for Non-STEM Majors.
   \textit{Canadian Journal of Science, Mathematics and Technology
     Education}, \textit{20}(2), 205--217. %
   \newline %
   \DOI{10.1007/s42330-020-00084-9} %
+\StandardPlus{%
   \\ %
-  \Year{2017} & Miller, A. M., \& \Me{}. (2017).  RaráMuri Bird
+  \Year{2017} & Miller, A. M., \& \Me{} (2017).  RaráMuri Bird
   Knowledge and Environmental Change in the Sierra Tarahumara,
   Chihuahua, Mexico.  \textit{Journal of Ethnobiology},
   \textit{37}(4), 663--681.  \DOI{10.2993/0278-0771-37.4.663} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2010} & Kajander, A., Mason, R., Taylor, P., \Me{}., Boland,
+  \Year{2010} & Kajander, A., Mason, R., Taylor, P., \Me{}, Boland,
   T., Jarvis, D., \& Maciejewski, W.  (2010).  Multiple Visions of
   Teachers’ understandings of Mathematics.  \textit{For the Learning
     of Mathematics}, \textit{30}(3), 50--56. %
-  \newline %
   \Website{www.jstor.org/stable/41319540} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2007} & \Me{}., \& Glanfield, F.  (2007).  Balancing equations
+  \Year{2007} & \Me{}, \& Glanfield, F.  (2007).  Balancing equations
   and culture: Indigenous educators reflect on mathematics education.
   \textit{For the Learning of Mathematics}, \textit{27}(3), 27--30.
   \Website{www.jstor.org/stable/40248584} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2006} & Berg, L. C., Longman, S., Hepting, D., \& \Me{}.
+  \Year{2006} & Berg, L. C., Longman, S., Hepting, D., \& \Me{}
   (2006).  Respectful actions in research: Aboriginal adolescents
   speaking their future.  \textit{Delta Kappa Gamma Bulletin},
   \textit{72}(3), 23--29. %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2000} & Ferrando, S. E., \Me{}., Bernal, A.~J., \& Bernal,
+  \Year{2000} & Ferrando, S. E., \Me{}, Bernal, A.~J., \& Bernal,
   L.~J.  (2000).  Probabilistic matching pursuit with Gabor
   dictionaries.  \textit{Signal Processing}, \textit{80}(10),
   2099--2120.  \DOI{10.1016/S0165-1684(00)00071-2}
+}%
 \end{EntriesTableYear}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Book Chapters}
-
 \begin{EntriesTableYear}
-  \Future & \Me{}., Graham, S., \& Hughes, A.  Division with
-  remainder: Indigenous perspectives.  Under review. %
-  \\ %
-  \Year{2025} & \Me{}., \& Hughes, A. (2025). Perhaps we didn’t need a
+  \Year{2025} & \Me{}, \& Hughes, A. (2025). Perhaps we didn’t need a
   bridge: In dialogue with Indigenous mathematics.  In K. Kiewitt,
   R. Lutz, G. Cajete, M. do C. dos S. Gonçalves, \& D. K. Johanna
   (Eds.), \textit{Decolonizing Western-Indigenous Dialogues:
     Interwoven Epistemologies for Multiple Modernities}.  Bloomsbury
   Academic. %
-  \newline %
   \Website{www.bloomsbury.com/ca/decolonizing-westernindigenous-dialogues-9781350425200} %
+\StandardPlus{%
   \\ %
-  \Year{2018} & \Me{}.  (2018).  Off the Grid.  In S.~Gerofsky (Ed.),
+  \Year{2018} & \Me{}  (2018).  Off the Grid.  In S.~Gerofsky (Ed.),
   \textit{Contemporary Environmental and Mathematics Education
     Modelling Using New Geometric Approaches: Geometries of
     Liberation} (pp.~101--121).  Palgrave Pivot.
   \DOI{10.1007/978-3-319-72523-9\_7} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2018} & \Me{}.  (2018).  Foreword.  In A.~Kajander, J.~Holm,
+  \Year{2018} & \Me{}  (2018).  Foreword.  In A.~Kajander, J.~Holm,
   \& E.~J.~Chernoff (Eds.), \textit{Teaching and Learning Secondary
     School Mathematics Canadian Perspectives in an International
     Context} (1st ed.~2018, pp.~v--xi).  Springer International
   Publishing.  \DOI{10.1007/978-3-319-92390-1} %
+}%
 \end{EntriesTableYear}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Conference Proceedings}
-
+\section{Mathematical Exposition and Professional Articles}
 \begin{EntriesTableYear}
-  \Future & Glanfield, F., Thom, J.~S., Nicol, C., \& Doolittle,
-  E. (2025).  Mathematics education for STEM as place.  In C.~Cornejo,
+  \Year{2021} & \Me{} (2021, December).  Explorations in Indigenous
+  Mathematics: Drum Lacing.  \textit{Crux Mathematicorum},
+  \textit{47}(10), 481--486.
+  \Website{cms.math.ca/publications/crux/issue/?volume=47\&issue=10}
+  \\ %
+  \Year{2021} & \Me{} (2021, January).  Explorations in Indigenous
+  Mathematics: The Starblanket Design.  \textit{Crux Mathematicorum},
+  \textit{47}(1), 18--24.
+  \Website{cms.math.ca/publications/crux/issue/?volume=47\&issue=1}
+\StandardPlus{%
+  \\ %
+  \Year{2020} & \Me{} (2020, March).  Mathematics and Reconciliation.
+  \textit{CMS Notes}, \textit{52}(2), 2--5. %
+  \Website{notes.math.ca/en/article/mathematics-and-reconciliation/}
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2019} & Barr, D., Desaulniers, S., \Me{}, \& Jungic, V. (2019,
+  April).  Indigenization and Reconciliation through University
+  Mathematics: Why, When and How?  \textit{CMS Notes}, \textit{51}(2),
+  9--11.  \Website{notes.math.ca/archives/Notesv51n2.pdf\#page=9}
+}%
+\end{EntriesTableYear}
+
+\ifnum\CVEdition>1
+\clearpage
+\section{Conference Proceedings}
+\begin{EntriesTableYear}
+  \Year{2025} & Glanfield, F., Thom, J.~S., Nicol, C., \& \Me{} (2025).  Mathematics education for STEM as place.  In C.~Cornejo,
   P.~Felmer, D.~M. Gómez, P.~Dartnell, P.~Araya, A.~Peri, \&
   V.~Randolph (Eds.), \textit{Proceedings of the 48th Conference of
     the International Group for the Psychology of Mathematics
     Education: Research Reports} (Vol. 1, pp. 307--314).  PME.  %
   \\ %
-  \Future & \Me{} (2024).  ``Mathematics as a Spiritual Being''.
+  \Year{2024} & \Me{} (2024).  ``Mathematics as a Spiritual Being''.
   Invited talk in the \textit{Proceedings of the Fifteenth
     International Conference on Mathematics Education (ICME-15)} %
   \\ %
@@ -869,7 +852,6 @@
   \textit{Proceedings of the 2019 Annual Meeting of the Canadian
     Mathematics Education Study Group} (pp. 125--137).  Canadian
   Mathematics Education Study Group. %
-  \newline %
   \Website{www.cmesg.org/wp-content/uploads/2021/06/CMESG-2019-website.pdf\#page=135} %
   \\ %
   \Year{2011} & \Me{}, Lunney Borden, L., \& Wiseman, D.  (2011).  Can
@@ -878,267 +860,50 @@
   (Eds.), \textit{Proceedings of the 2010 Annual Meeting of the
     Canadian Mathematics Education Study Group} (pp. 81--94).
   Canadian Mathematics Education Study Group.  %
-  \newline %
   \Website{www.cmesg.org/wp-content/uploads/2015/01/CMESG2010.pdf\#page=93} %
   \\ %
-  \Year{2007} & \Me{}. (2007).  Mathematics as medicine.  In
+  \Year{2007} & \Me{} (2007).  Mathematics as medicine.  In
   P.~Liljedahl (Ed.), \textit{Proceedings of the 2006 Annual Meeting
     of the Canadian Mathematics Education Study Group} (pp. 17--25).
   Canadian Mathematics Education Study Group.  %
-  \newline %
   \Website{www.cmesg.org/wp-content/uploads/2015/01/CMESG2006.pdf\#page=31} %
 \end{EntriesTableYear}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Invited Talks}
-
+\ifnum\CVEdition>1
+\section{Submitted Manuscripts and Work Under Review}
 \begin{EntriesTableYear}
-  \Year{2026} & \Me{}.
-  \MYhref{https://maths.anu.edu.au/news-events/events/global-mathematics-histories-and-futures/professor-edward-doolittle-spot-it-with-words-from-indigenous-languages}{Spot-It
-    with Words from Indigenous Languages}.  Keynote presentation at
-  the
-  \MYhref{https://maths.anu.edu.au/news-events/events/global-mathematics-histories-and-futures}{Global
-    Mathematics: Histories and Futures} conference,
-  \MYhref{https://maths.anu.edu.au/}{Mathematical Sciences Institute,
-    Australian National University}.  %
+   & Lemon, M., Thom, J.~S., \Me{}, Glanfield, F., \& Nicol,
+  C.  Reimagining STEM as Relational, Animate, Sacred Place.
+  \textit{Canadian Journal of Environmental Education}.  Submitted. %
   \\ %
-  \Year{2026} & \Me{}.  The Role of Spirituality in Indigenous
-  Mathematics and Indigenous Mathematics Education.  SUM 2026
-  (Saskatchewan Understands Math) conference, Saskatchewan Mathematics
-  Teachers' Society, Saskatoon.  %
-  %\newline %
-  \Website{www.smts.ca/sum-2026/} %
+   & Lemon, M., Thom, J.~S., \Me{}, Glanfield, F., \& Nicol,
+  C.  Time, place, and learning STEM as place.  \textit{Journal of
+    Curriculum Studies}.  Revised and submitted. %
   \\ %
-  \Year{2025} & \Me{}.  Indigenous Mathematics: Foundations.
-  \MYhref{https://uwaterloo.ca/hagey-lectures/}{Hagey Lecture},
-  \MYhref{https://uwaterloo.ca}{University of Waterloo} %
-  %\Website{uwaterloo.ca/hagey-lectures/} %
-  \newline %
-  \Website{uwaterloo.ca/hagey-lectures/news/video-2025-hagey-lecture-builds-foundation-indigenous}
-  \newline %
-  \Website{uwaterloo.ca/news/mathematics-research/carrying-math-bundle} %
-  \newline %
-  \Website{www.cbc.ca/listen/live-radio/1-23-ideas/clip/16188784} %
-  \\ %
-  \Year{2025} & \Me{}.  Mathematics and Indigenous Languages: Two
-  Projects.  Plenary presentation at the Aboriginal and Torres Strait
-  Islander Mathematics Alliance (ATSIMA) Conference 2025. %
-  \newline %
-  \Website{events.atsima.com/\#/agenda?day=1\&lang=en} %
-  \\ %
-  \Year{2025} & Keshen, J, Ottmann, J, Yost, C, \Me{}.
-  \MYhref{https://www.uregina.ca/national-building-reconciliation-forum-2025/schedule.html\#fact\_4\_6}{ReconciliAction
-    Panel},
-  \MYhref{https://www.uregina.ca/national-building-reconciliation-forum-2025/index.html}{National
-    Building Reconciliation Forum 2025},
-  \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}
-  and the \MYhref{https://www.uregina.ca}{University of Regina} %
-  \\ %
-  \Year{2024} & \Me{}.  Mathematics as a Spiritual Being.
-  \MYhref{https://artsandscience.usask.ca/math/index.php}{Department
-    of Mathematics and Statistics},
-  \MYhref{https://www.usask.ca}{University of Saskatchewan} %
-  %\newline %
-  \Website{usask.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=001c1142-f3a6-476b-bed9-b13c0037c04f} %
-  \\ %
-  \Year{2024} & \Me{}.
-  \MYhref{https://brocku.ca/mathematics-science/mathematics/2024/04/25/fms-research-colloquium-series-4-indigenous-mathematics-a-survival-kit-may-13-12-pm/}{Indigenous
-    Mathematics: A Survival Kit}.  The Anthropocene, from Dusk til
-  Dawn: Faculty of Mathematics and Science Colloquium Series, Brock
-  University.  %
-  \\ %
-  \Year{2023} & \Me{}.
-  \MYhref{https://www2.cms.math.ca/Events/winter23/schedule_plenary_prize}{Adrien
-    Pouliot Award Prize Lecture}.
-  \MYhref{https://cmssmc.wixsite.com/winter23//}{2023 CMS Winter
-    Meeting}, \MYhref{https://cms.math.ca/}{Canadian Mathematical
-    Society}.  %
-  \\ %
-  \Year{2023} & \Me{}. Indigenizing University Mathematics. Invited
-  plenary speaker at
-  \MYhref{https://sites.google.com/mtroyal.ca/amd/plenary-speakers?authuser=0}{Alberta
-    Mathematics Dialogue 2023} %
-  %\Website{sites.google.com/mtroyal.ca/amd/plenary-speakers?authuser=0}
-  %\\
-  %\Year{2022} & \Me{}. Indigenous Maths, Global Math, and Indigenizing
-  %Mathematics.  Faculty of Mathematics, University of Waterloo.
-  %\Website{uwaterloo.ca/math/events/guest-lecture-indigenization-mathematics-dredward-doolittle}
-  \\ %
-  \Year{2021} & Borwein, N., \& \Me{}.  Indigenous Mathematics.
-  Keynote presentation at
-  \MYhref{https://carmamaths.org/meetings/ium/}{Indigenising
-    University Mathematics 2021},
-  \MYhref{https://www.newcastle.edu.au/}{University of Newcastle,
-    Australia} %
-  %\newline %
-  \Website{carmamaths.org/meetings/ium/video/Theme 4 - Edward and
-    Naomi.mp4} %
-  \\ %
-  \Year{2018} & \Me{}.  What is Indigenous Mathematics?
-  \MYhref{https://www.uwinnipeg.ca/indigenous/weweni/}{Weweni
-    Indigenous Scholars Speaker Series},
-  \MYhref{https://www.uwinnipeg.ca/}{University of Winnipeg} %
-  %\newline %
-  \Website{www.uwinnipeg.ca/indigenous/weweni/weweni-2018/what-is-indigenous-mathematics.html} %
-  \\ %
-  \Year{2018} & \Me{}.  Geometries of Liberation.  Keynote
-  presentation at
-  \MYhref{https://indigenous.mathnetwork.educ.ubc.ca/8th-aboriginal-mathematics-symposium/}{Living
-    Mathematics in Our Communities: Listening to the Land},
-  \MYhref{https://indigenous.mathnetwork.educ.ubc.ca/8th-aboriginal-mathematics-symposium/}{8th
-    Aboriginal Mathematics Symposium},
-  \MYhref{https://fnhl.ubc.ca/}{First Nations House of Learning},
-  \MYhref{https://fnhl.ubc.ca/}{University of British Columbia} %
-  \\ %
-  \Year{2014} & \Me{}.  Native American Mathematics.
-  \MYhref{https://science.ucalgary.ca/mathematics-statistics/about/guy-lecture-series}{Louise
-    and Richard~K.~Guy Lecture},
-  \MYhref{https://ucalgary.ca}{University of Calgary} %
-  \newline %
-  \Website{mathtube.org/lecture/video/native-american-mathematics}
-  \\ %
-  \Year{2014} & \Me{}.  Indigenous Mathematics.  Invited speaker,
-  \MYhref{https://www.oise.utoronto.ca/home/sites/default/files/2023-01/connections-2013-14.pdf\#page=11}{N’gwii
-    Kendaasmin (We’ll Learn Together): Drawing on Indigenous
-    Knowledges to Transform Teaching and Learning in Mathematics and
-    Science}, \MYhref{https://www.oise.utoronto.ca}{Ontario Institute
-    for Studies in Education},
-  \MYhref{https://www.utoronto.ca}{University of Toronto} %
-  \\ %
-  \Year{2014} & \Me{}.  Indigenous Mathematics.
-  \MYhref{https://news.umanitoba.ca/minding-the-gap-proactive-indigenous-symposium-to-focus-on-maths-and-sciences/}{Indigenous
-    Math and Science Symposium},
-  \MYhref{https://www.umanitoba.ca}{University of Manitoba} %
-  \\ %
-  \Year{2006} & \Me{}.  Mathematics as Medicine.  Plenary speaker,
-  \MYhref{https://www.cmesg.org/wp-content/uploads/2015/01/CMESG-2006-Program.pdf\#page=31}{30\textsuperscript{th}
-    Annual Meeting of the Canadian Mathematics Education Study Group},
-  \MYhref{https://ucalgary.ca}{University of Calgary} %
-  \newline %
-  \Website{www.cmesg.org/wp-content/uploads/2015/01/CMESG2006.pdf\#page=31} %
+   & \Me{}, Graham, S., \& Hughes, A.  Division with
+  remainder: Indigenous perspectives.  Under review. %
 \end{EntriesTableYear}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Articles in Periodicals}
-
+\ifnum\CVEdition>1
+\section{Research in Progress}
 \begin{EntriesTableYear}
-  \Year{2021} & \Me{} (2021, December).  Explorations in Indigenous
-  Mathematics: Drum Lacing.  \textit{Crux Mathematicorum},
-  \textit{47}(10), 481--486.
-  \Website{cms.math.ca/publications/crux/issue/?volume=47\&issue=10}
-  \\
-  \Year{2021} & \Me{} (2021, January).  Explorations in Indigenous
-  Mathematics: The Starblanket Design.  \textit{Crux Mathematicorum},
-  \textit{47}(1), 18--24.
-  \Website{cms.math.ca/publications/crux/issue/?volume=47\&issue=1}
-  \\
-  \Year{2020} & \Me{} (2020, March).  Mathematics and Reconciliation.
-  \textit{CMS Notes}, \textit{52}(2), 2--5. %
-  \newline %
-  \Website{notes.math.ca/en/article/mathematics-and-reconciliation/}
-  \\
-  \Year{2019} & Barr, D., Desaulniers, S., \Me{}, \& Jungic, V. (2019,
-  April).  Indigenization and Reconciliation through University
-  Mathematics: Why, When and How?  \textit{CMS Notes}, \textit{51}(2),
-  9--11.  \Website{notes.math.ca/archives/Notesv51n2.pdf\#page=9}
+   & \Me{}, \& Burns, L. Analysis of a Game Like the Peach
+  Stone Bowl Game.  In preparation. %
 \end{EntriesTableYear}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Peer Review and Editorial Work}
-
-\begin{EntriesTableDuration}
-  \Year{2025} & \textbf{Chair},
-  \MYhref{https://www.innovation.ca/apply-manage-awards/our-review-process}{Expert
-    Committee}, \MYhref{https://www.innovation.ca}{Canada Foundation
-    for Innovation (CFI)} \Website{www.innovation.ca} %
-  \\ %
-  \Duration{2024}{\Ongoing} & \textbf{Guest Editor},
-  \MYhref{https://www.mdpi.com/journal/education/about?gad_source=1\&gad_campaignid=22606032410}{\textit{Education
-      Sciences}} special issue
-  \MYhref{https://www.mdpi.com/journal/education/special_issues/THJA7SLWC2}{Indigenous
-    Pedagogies and Perspectives in STEM and Mathematics Education:
-    Learning that Supports the Well-Being of Self, Family, Community,
-    Land, and Ancestors} %
-  \Website{www.mdpi.com/journal/education/special\_issues/THJA7SLWC2} %
-  \\ %
-  \Year{2024} & \textbf{Referee},
-  \MYhref{https://link.springer.com/journal/10763}{\textit{International
-      Journal of Science and Mathematics Education}} %
-  \Website{springer.com/journal/10763} %
-  \\ %
-  \Year{2022} & \textbf{Peer Review Member},
-  \MYhref{www.researchnet-recherchenet.ca/rnr16/vwOpprtntyDtls.do?prog=3635}{First
-    Nations Biobanking and Genomic Research} committee,
-  \MYhref{https://cihr-irsc.gc.ca/e/193.html}{Canadian Institutes of
-    Health Research (CIHR)}
-  \Website{www.researchnet-recherchenet.ca/rnr16/vwOpprtntyDtls.do?prog=3635} %
-  \\ %
-  \Year{2020} & \textbf{Referee} for the
-  \MYhref{https://esj.usask.ca/index.php/esj}{\textit{Engaged Scholar
-      Journal: Community-Based Research, Teaching and Learning}}
-  special issue on
-  \MYhref{https://esj.usask.ca/index.php/esj/issue/view/5160}{Indigenous
-    and Trans-Systemic Knowledge Systems} %
-  \Website{esj.usask.ca/index.php/esj/issue/view/5160} %
-  \\ %
-  \Year{2018} & \textbf{Referee} for the
-  \MYhref{pubs.lib.umn.edu/index.php/mjum/}{\textit{Minnesota Journal
-      of Undergraduate Mathematics}}
-  \Website{pubs.lib.umn.edu/index.php/mjum/} %
-  \\ %
-  \Duration{2016}{2017} & \textbf{Referee},
-  \MYhref{https://link.springer.com/journal/42330}{\textit{Canadian
-      J.~of Science, Mathematics, and Technology Education}}
-  \Website{springer.com/journal/42330} %
-  \\ %
-  \Year{2014} & \textbf{Referee},
-  \MYhref{https://journals.uregina.ca/ineducation}{\textit{in
-      education}} journal \Website{journals.uregina.ca/ineducation} %
-  \\ %
-  \Year{2012} & \textbf{Member},
-  \MYhref{https://www.innovation.ca/apply-manage-awards/our-review-process}{Multidisciplinary
-    Assessment Committee (MAC)}, \MYhref{https://www.innovation.ca}{Canada
-    Foundation for Innovation (CFI)} %
-  \newline %
-  \Website{www.innovation.ca} %
-  \\ %
-  \Year{2012} & \textbf{Member}, Insight Grants Selection Committee
-  (Aboriginal Research), \MYhref{https://www.sshrc-crsh.gc.ca}{Social
-    Sciences and Humanities Research Council (SSHRC)}
-  \Website{sshrc-crsh.gc.ca} %
-  \\ %
-  \Year{2009} & \textbf{Referee},
-  \MYhref{https://link.springer.com/journal/42330}{\textit{Canadian
-      Journal of Science, Mathematics, and Technology Education}}
-  special issue
-  \MYhref{https://link.springer.com/journal/42330/volumes-and-issues/9-3}{Indigenous
-    Science Education From Place} %: Best Practices on Turtle Island} %
-  %\newline %
-  \Website{link.springer.com/journal/42330/volumes-and-issues/9-3}
-  \\ %
-  \Duration{2005}{2009} & \textbf{Reviewer} for
-  \MYhref{https://www.pearsoncanadaschool.com/Math/products/mms-wncp-k-9.html}{Math
-    Makes Sense --- Pearson WNCP Edition, K--9},
-  \MYhref{https://www.pearsoncanadaschool.com/}{Pearson Canada} %
-  \newline %
-  \Website{www.pearsoncanadaschool.com/Math/products/mms-wncp-k-9.html} %
-  \\ %
-  \Duration{1996}{1997} & \textbf{Language Editor} for Ivrii,
-  V. \textit{Microlocal Analysis and Precise Spectral Asymptotics}.
-  Springer. %
-\end{EntriesTableDuration}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifnum\CVEdition>2
 \section{Reports}
-
 \begin{EntriesTableYear}
-  \Year{2000} & \Me{}. \textit{Report on the Creation of an Aboriginal
+  \Year{2000} & \Me{} \textit{Report on the Creation of an Aboriginal
     Studies Course at Queen's University}
 \end{EntriesTableYear}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifnum\CVEdition>2
 \section{Problem Solutions}
-
 \begin{EntriesTableYear}
   \Year{2006} & \Me{} (2006a).  Solution to Problem 3026.  \textit{Crux
   Mathematicorum}, \textit{32}(3), 184--185. %
@@ -1148,12 +913,10 @@
   \newline %
   \Me{} (2006c).  Solution to Problem 3029.  \textit{Crux Mathematicorum},
   \textit{32}(3), 187--188. %
-  \newline %
   \Website{cms.math.ca/publications/crux/issue/?volume=32\&issue=3}
   \\ %
   \Year{2006} & \Me{} (2006d).  Solution to Problem 3080.  \textit{Crux
   Mathematicorum}, \textit{32}(7), 473--475. %
-  \newline %
   \Website{cms.math.ca/publications/crux/issue/?volume=32\&issue=7}
   \\ %
   \Year{1988} & \Me{} (1988a). Solution to Problem 1985.305.8.  \textit{Crux
@@ -1161,7 +924,6 @@
   \newline %
   \Me{} (1988b).  Solution to Problem 1985.305.10.  \textit{Crux
   Mathematicorum}, \textit{14}(2), 43--44. %
-  \newline %
   \Website{cms.math.ca/publications/crux/issue/?volume=14\&issue=2}
   \\ %
   \Year{1988} & %
@@ -1185,9 +947,8 @@
   \newline %
   \Me{} (1988i).  Solution to Problem 1985.307.27.  \textit{Crux
   Mathematicorum}, \textit{14}(3), 74--75. %
-  \newline %
   \Website{cms.math.ca/publications/crux/issue/?volume=14\&issue=3}
-  \\
+  \\ %
   \Year{1988} & \Me{} (1988j).  Solution to Problem 1986.3.1.  \textit{Crux
   Mathematicorum}, \textit{14}(4), 102--103.  %
   \newline %
@@ -1199,383 +960,266 @@
   \newline %
   \Me{} (1988m).  Solution to Problem 1986.4.4.  \textit{Crux Mathematicorum},
   \textit{14}(4), 104.  %
-  \newline %
   \Website{cms.math.ca/publications/crux/issue/?volume=14\&issue=4}
 \end{EntriesTableYear}
-      
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Open Software}
+\fi
 
+\section{Research and Scholarly Impact}
+My work is cited in studies of
+\href{https://doi.org/10.37119/ojs2024.v29i2.697}{place-based school mathematics}
+(Stavrou and Murphy, 2024) and
+\href{https://doi.org/10.22460/infinity.v15i1.p221-240}{digital resources for mathematical reasoning}
+(Asyura and colleagues, 2026). The Centre for Education in Mathematics
+and Computing also acknowledges my work in
+\href{https://cemc.uwaterloo.ca/resources/problems-with-purpose.php}{\textit{Problems with Purpose}, volume 2} (2024).
+
+\section{Invited Talks and Keynotes}
 \begin{EntriesTableYear}
-  \Year{2026} & \textbf{Emacs Solutions}, solutions to a wide variety
-  of problems, issues, and extensions related to the editor Emacs.
-  \newline %
-  \GitHub{edoolittle/emacs-solutions} %
+  \Year{2026} & \Me{}
+  \MYhref{https://maths.anu.edu.au/news-events/events/global-mathematics-histories-and-futures/professor-edward-doolittle-spot-it-with-words-from-indigenous-languages}{Spot-It
+    with Words from Indigenous Languages}.  Keynote presentation at
+  the
+  \MYhref{https://maths.anu.edu.au/news-events/events/global-mathematics-histories-and-futures}{Global
+    Mathematics: Histories and Futures} conference,
+  \MYhref{https://maths.anu.edu.au/}{Mathematical Sciences Institute,
+    Australian National University}.  %
   \\ %
-  \Year{2026} & \textbf{Wowee}, Windows Operating With Emacs
-  Enhancements, enabling Emacs-like commands and keybinds in Windows,
-  and hyper key shortcuts. \GitHub{edoolittle/wowee} %
+  \Year{2026} & \Me{}  The Role of Spirituality in Indigenous
+  Mathematics and Indigenous Mathematics Education.  SUM 2026
+  (Saskatchewan Understands Math) conference, Saskatchewan Mathematics
+  Teachers' Society, Saskatoon.  %
+  %\newline %
+  \Website{www.smts.ca/sum-2026/} %
   \\ %
-  \Year{2025} & \textbf{Curriculum Vitae}, adaptation of a GitHub
-  template for developing a readable curriculum vitae in \LaTeX. %
-  \newline %
-  \GitHub{edoolittle/cv} %
+  \Year{2025} & \Me{}  Indigenous Mathematics: Foundations.
+  \MYhref{https://uwaterloo.ca/hagey-lectures/}{Hagey Lecture},
+  \MYhref{https://uwaterloo.ca}{University of Waterloo} %
+  %\Website{uwaterloo.ca/hagey-lectures/} %
+  \href{https://uwaterloo.ca/hagey-lectures/news/video-2025-hagey-lecture-builds-foundation-indigenous}{Video}
+  \href{https://uwaterloo.ca/news/mathematics-research/carrying-math-bundle}{Article} %
+  \href{https://www.cbc.ca/listen/live-radio/1-23-ideas/clip/16188784}{CBC Ideas} %
+\StandardPlus{%
   \\ %
-  \Year{2025} & \textbf{Office Macros}, Visual Basic for Applications
-  macros for use with Microsoft Office applications including Outlook.
-  \GitHub{edoolittle/officeMacros}
-\end{EntriesTableYear}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Open Educational Resources}
-
-\begin{EntriesTableYear}
-  \Year{2025} & \textbf{Calculus I}, resources including Beamer
-  slides, problem sets, and solutions, for use in conjunction with
-  Stewart Calculus.  \GitHub{edoolittle/calculus-1}
-\end{EntriesTableYear}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-\section{Selected Presentations, Workshops, and Other Media}
-
-\begin{EntriesTableYear}
-  \Year{2026} & Fonstad, T., Yost, C., \Me{} \& Herman, D.  The
-  Collaboration Between the Newly Funded UNENE/Fedoruk Research
-  Chairs.  NuclearFACTS conference, Sylvia Fedoruk Canadian Centre for
-  Nuclear Innovation.  %
+  \Year{2025} & \Me{}  Mathematics and Indigenous Languages: Two
+  Projects.  Plenary presentation at the Aboriginal and Torres Strait
+  Islander Mathematics Alliance (ATSIMA) Conference 2025. %
+  \Website{events.atsima.com/\#/agenda?day=1\&lang=en} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2026} & \Me{} \&
-  \MYhref{https://sungyeon-hong.github.io/}{Hong, S}.
-  \MYhref{https://kuberknots.com/episodes/ep-007.html}{Mathematics as
-    Relationships}.  Interview for podcast
-  \MYhref{https://kuberknots.com/}{Kuberknots | Voyage into
-    Cybernetics}.  \Website{kuberknots.com/episodes/ep-007.html} %
-  \\ %
-  \Year{2026} & \Me{} \& Vakharia, V.  Math is a spiritual practice \&
-  here's the proof w/ Edward Doolittle.
-  \MYhref{https://www.maththerapypodcast.com/}{Math Therapy podcast}.
-  \href{https://www.maththerapypodcast.com/1734392/episodes/19100695-math-is-a-spiritual-practice-here-s-the-proof-w-edward-doolittle}{https://www.maththerapypodcast.com/1734392/episodes/19100695-math-is-a-spiritual-practice...} %
-  \\ %
-  \Year{2025} & \Me{}.  Rotations in Indigenous Mathematics and in
-  Mathematics Education.  Talk at
-  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{The
-    Math Bundle}, \MYhref{https://www.birs.ca}{Banff International
-    Research Station (BIRS)} workshop
-  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{25w5472} %
-  \newline %
-  \Website{www.birs.ca/events/2025/5-day-workshops/25w5472/videos/watch/202507071330-Doolittle.html} %
-  \\ %
-  \Year{2025} & \Me{}.  Indigenous Students and Mathematics
-  Competitions,
-  \MYhref{https://www2.cms.math.ca/Events/summer25/sessions\_scientific\#mue}{Math
-    Unity: Enhancing Diversity in Mathematics Through Outreach},
-  \MYhref{https://summer25.cms.math.ca/}{2025 Canadian Mathematical
-    Society Summer Meeting} %
-  \\ %
-  \Year{2025} & \Me{}.
-  \MYhref{https://ssc.ca/en/meeting/annual/presentation/indigenous-games-statistics-education-and-research}{Indigenous
-    Games in Statistics Education and Research},
-  \MYhref{https://ssc.ca/en/meeting/annual/session/indigenizing-statistics-curriculum}{Indigenizing
-    the statistics curriculum},
-  \MYhref{https://ssc.ca/en/meetings/annual/2025-ssc-annual-meeting-saskatoon}{2025
-    Statistical Society of Canada Annual Meeting}
-  \Website{tinyurl.com/indigenous-games-stats-ed-pptx} %
-  \\ %
-  \Year{2025} & \Me{}.
-  \MYhref{https://drive.google.com/file/d/1sM3tuSD0C7mHwZgEpOHXExd5k-6A2t92/view?\#page=32}{Division
-    with Remainder: Indigenous Perspectives}.
-  \MYhref{https://sites.google.com/view/ucalgary-amd2025/home}{Alberta
-    Mathematics Dialogue 2025}, University of Calgary
-  \Website{tinyurl.com/division-with-remainder-pptx} %
-  \\ %
-  \Year{2025} & \Me{}.  Tips and Tricks for UR Courses.  FNUniv
-  Instructors Lunch and Learn, \MYhref{https://www.fnuniv.ca/}{First
-    Nations University of Canada}
-  \Website{urcourses.uregina.ca/mod/page/view.php?id=2932292\&forceview=1}
-  % also include one I did on LaTeX, and on Zotero
-  \\ %
-  \Year{2025} & \Me{}.  Mathematics as Story.
-  \MYhref{https://arts-sciences.buffalo.edu/indigenous-studies/news-events/storytellers-conference.html}{Storytelling
-    through Art, Language, and Action},
-  \MYhref{https://www.ub-connect.com/s/1703/alumni/index.aspx?sid=1703\&pgid=5146\&gid=2\&cid=8945\&ecid=8945\&post\_id=0}{15\textsuperscript{th}
-    Annual Storytellers Conference},
-  \MYhref{https://arts-sciences.buffalo.edu/indigenous-studies.html}{Department
-    of Indigenous Studies},
-  \MYhref{https://www.suny.edu/campuses/buffalo/}{State University of
-    New York at Buffalo} %
-  \\ %
-  \Year{2024} & \Me{}.  String Figures and Knots.
-  \MYhref{https://atsima.com/}{Aboriginal and Torres Strait Islander
-    Mathematics Alliance (ATSIMA)}
-  \MYhref{https://atsima.com/stem-steam-camps/}{STEM Camp},
-  \MYhref{https://www.birrigai.act.edu.au/}{Birrigai Outdoor School},
-  Australian Capital Territory %
-  %\Website{https://atsima.com/stem-steam-camps/}
-  %\\ %
-  % TODO: Talk at Newcastle
-  % TODO: Talk at University of Queensland
-  % TODO: CMS 2024 in Vancouver
-  \\ %
-  \Year{2024} & \Me{}.  Presenter and Organizer for
-  \MYhref{https://carmamaths.org/meetings/ium3/}{Indigenising
-    University Mathematics 3} international conference held at
-  \MYhref{https://www.latrobe.edu.au/}{La Trobe University},
-  Melbourne, Australia
-  \\ %
-  \Year{2023} & \Me{}.  Better Living Through Combinatorics.  Topic
-  Session at the
-  \MYhref{https://www.cmesg.org/wp-content/uploads/2024/02/CMESG-2023-Program.doc.pdf}{47\textsuperscript{th}
-    Annual Meeting} of the \MYhref{https://www.cmesg.org}{Canadian
-    Math Education Study Group}
-  \\ %
-  \Year{2023} & \Me{}., \Florence{}., \Cynthia{}., \& \Jennifer{}.
-  (2023, September 1).  Indigenous Math Podcast 1 (No. 1) [Broadcast].
-  \MYhref{https://www.cfnuradio.ca}{CFNU Radio},
-  \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}.
-  \Website{www.cfnuradio.ca/voices/} %
-  % \\ %
-  % CMS mathematics in mathematics education ... was it 2023
-  \\ %
-  \Year{2023} & \Me{}, \& Czuy, K. (2023, June 3).  Mathematics is
-  Creation, Being, \& Medicine (No. 15) [Broadcast].
-  \MYhref{https://www.relationalsciencecircle.com/ancestralscience}{Ancestral
-    Science Podcast},
-  \MYhref{https://www.relationalsciencecircle.com/}{Relational Science
-    Circle}
-  \Website{open.spotify.com/episode/21oDjAQvZIOVWIIRh3CaKS} %
-  \\ %
-  \Year{2022} & \Me{}. Indigenous Maths, Global Math, and Indigenizing
-  Mathematics.  \MYhref{https://www.yorku.ca/research/cikl/}{The
-    Centre for Indigenous Knowledges and Languages (CIKL)}, and the
-  \MYhref{https://www.yorku.ca/science/mathstats/}{Department of
-    Mathematics and Statistics}, \MYhref{https://www.yorku.ca/}{York
-    University} %
-  \newline %
-  % extremely low quality recording
-  \Website{www.youtube.com/watch?v=ptk\_\_Ga43Wg} %
-  \\ %
-  \Year{2022} & \Me{}. Presenter and Organizer for
-  \MYhref{https://www.ium2022.org/}{Indigenizing University
-    Mathematics 2} international conference held at
+  \Year{2025} & Keshen, J, Ottmann, J, Yost, C, \Me{}
+  \MYhref{https://www.uregina.ca/national-building-reconciliation-forum-2025/schedule.html\#fact\_4\_6}{ReconciliAction
+    Panel},
+  \MYhref{https://www.uregina.ca/national-building-reconciliation-forum-2025/index.html}{National
+    Building Reconciliation Forum 2025},
   \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}
-  and Yamuloong Centre, Garden Suburb, Australia %
+  and the \MYhref{https://www.uregina.ca}{University of Regina} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2022} & \Me{}.  Bridging Indigenous Mathematics and Global
-  Mathematics.
-  \MYhref{https://event.fourwaves.com/turtleisland2022/}{Turtle Island
-    Indigenous Science Conference 2022},
-  \MYhref{https://umanitoba.ca}{University of Manitoba} %
+  \Year{2024} & \Me{}  Mathematics as a Spiritual Being.
+  \MYhref{https://artsandscience.usask.ca/math/index.php}{Department
+    of Mathematics and Statistics},
+  \MYhref{https://www.usask.ca}{University of Saskatchewan} %
+  %\newline %
+  \Website{usask.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=001c1142-f3a6-476b-bed9-b13c0037c04f} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2022} & \Me{}., \Gale{}., \& \Kathryn{}.  ‘Tent Talk’ on Indigenous
-  Mathematics.  Teaching and Learning Here and Now 2022 conference at
-  the \MYhref{https://www.uregina.ca}{University of Regina} %
+  \Year{2024} & \Me{}
+  \MYhref{https://brocku.ca/mathematics-science/mathematics/2024/04/25/fms-research-colloquium-series-4-indigenous-mathematics-a-survival-kit-may-13-12-pm/}{Indigenous
+    Mathematics: A Survival Kit}.  The Anthropocene, from Dusk til
+  Dawn: Faculty of Mathematics and Science Colloquium Series, Brock
+  University.  %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2022} & \Me{}, \& Native Stories.  (2022, April 3).
-  \MYhref{https://indigenousmathematicians.org/podcast/}{Indigenous
-    Mathematicians Podcast: Edward Doolittle} [Broadcast]
-  \Website{nativestories.org/indigenous-mathematicians-edward-doolittle/} %
+  \Year{2023} & \Me{}
+  \MYhref{https://www2.cms.math.ca/Events/winter23/schedule_plenary_prize}{Adrien
+    Pouliot Award Prize Lecture}.
+  \MYhref{https://cmssmc.wixsite.com/winter23//}{2023 CMS Winter
+    Meeting}, \MYhref{https://cms.math.ca/}{Canadian Mathematical
+    Society}.  %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2022} & \Me{}.
-  \MYhref{https://researchcentres.wlu.ca/ms2discovery-interdisciplinary-research-institute/news/2022/winter/mathematics-and-reconciliation.html}{Mathematics
-    and Reconciliation}.
-  \MYhref{https://researchcentres.wlu.ca/ms2discovery-interdisciplinary-research-institute/index.html}{Interdisciplinary
-    Research Institute for Mathematical and Statistical Modelling in
-    Scientific Discovery, Innovation and Sustainability
-    (MS2Discovery)}, \MYhref{https://www.wlu.ca/}{Wilfrid Laurier
-    University} %
-  %\\ %
-  % Indigenizing univ math CMS 2021 https://notes.math.ca/wp-content/uploads/2022/02/Indigenizing-Mathematics-2.pdf
+  \Year{2023} & \Me{} Indigenizing University Mathematics. Invited
+  plenary speaker at
+  \MYhref{https://sites.google.com/mtroyal.ca/amd/plenary-speakers?authuser=0}{Alberta
+    Mathematics Dialogue 2023} %
+  %\Website{sites.google.com/mtroyal.ca/amd/plenary-speakers?authuser=0}
+  %\\
+  %\Year{2022} & \Me{} Indigenous Maths, Global Math, and Indigenizing
+  %Mathematics.  Faculty of Mathematics, University of Waterloo.
+  %\Website{uwaterloo.ca/math/events/guest-lecture-indigenization-mathematics-dredward-doolittle}
+}%
+\StandardPlus{%
   \\ %
-  \Year{2021} & \Me{}.
-  \MYhref{https://drive.google.com/file/d/1xo4\_rcOyYQRDiWs-vaeNS1KRm2TcREFl/view}{Indigenizing
-    Mathematics},
-  \MYhref{https://www.math.utoronto.ca/~ila/equityforum.html}{University
-    of Toronto Mathematics Department Equity Forum} %
-  % https://drive.google.com/file/d/1xo4_rcOyYQRDiWs-vaeNS1KRm2TcREFl/view %
+  \Year{2021} & Borwein, N., \& \Me{}  Indigenous Mathematics.
+  Keynote presentation at
+  \MYhref{https://carmamaths.org/meetings/ium/}{Indigenising
+    University Mathematics 2021},
+  \MYhref{https://www.newcastle.edu.au/}{University of Newcastle,
+    Australia} %
+  %\newline %
+  \Website{carmamaths.org/meetings/ium/video/Theme 4 - Edward and
+    Naomi.mp4} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2021} & Leung, F-S, Radzimski, V, \& \Me{}.  Reimagining
-  Authentic Mathematical Tasks Non-STEM Majors,
-  \MYhref{http://www.fields.utoronto.ca/activities/21-22/meforum-Nov}{Paper
-    Panel Presentation A}, \MYhref{https://fields.utoronto.ca}{Fields}
-  \MYhref{http://www.fields.utoronto.ca/activities/workshops/mathed-forum}{MathEd
-    Forum}:
-  \MYhref{http://www.fields.utoronto.ca/activities/21-22/meforum-Nov}{(Re)imagining
-    the M in STEM} %
+  \Year{2018} & \Me{}  What is Indigenous Mathematics?
+  \MYhref{https://www.uwinnipeg.ca/indigenous/weweni/}{Weweni
+    Indigenous Scholars Speaker Series},
+  \MYhref{https://www.uwinnipeg.ca/}{University of Winnipeg} %
+  %\newline %
+  \Website{www.uwinnipeg.ca/indigenous/weweni/weweni-2018/what-is-indigenous-mathematics.html} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2020} & \Me{}.  Online presentation on Indigenous mathematics
-  for Teachers for the \MYhref{https://www.fsin.ca/}{Federation of
-    Sovereign Indigenous Nations (FSIN)}, Saskatchewan %
+  \Year{2018} & \Me{}  Geometries of Liberation.  Keynote
+  presentation at
+  \MYhref{https://indigenous.mathnetwork.educ.ubc.ca/8th-aboriginal-mathematics-symposium/}{Living
+    Mathematics in Our Communities: Listening to the Land},
+  \MYhref{https://indigenous.mathnetwork.educ.ubc.ca/8th-aboriginal-mathematics-symposium/}{8th
+    Aboriginal Mathematics Symposium},
+  \MYhref{https://fnhl.ubc.ca/}{First Nations House of Learning},
+  \MYhref{https://fnhl.ubc.ca/}{University of British Columbia} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2020} & \Me{}.  Indigenizing math education at the
-  post-secondary level, Online presentation for
-  \MYhref{https://langara.ca/}{Langara College} %
+  \Year{2014} & \Me{}  Native American Mathematics.
+  \MYhref{https://science.ucalgary.ca/mathematics-statistics/about/guy-lecture-series}{Louise
+    and Richard~K.~Guy Lecture},
+  \MYhref{https://ucalgary.ca}{University of Calgary} %
+  \Website{mathtube.org/lecture/video/native-american-mathematics}
+}%
+\StandardPlus{%
   \\ %
-  \Year{2019} & \Me{}, \& Russell, G.  Mathematics as a Tool for
-  Colonization, keynote presentation at
-  \MYhref{https://csse-scee.ca/wp-content/uploads/2019/01/CACS_ProvokingCurriculum2019_CFP_E.pdf}{Provoking
-    Curriculum 2019},
-  \MYhref{https://www.uregina.ca/education/}{Faculty of Education},
-  \MYhref{https://www.uregina.ca}{University of Regina} %
-  %\Website{viewer.joomag.com/education-news-spring-2019/0753087001637684188/p15}
+  \Year{2014} & \Me{}  Indigenous Mathematics.  Invited speaker,
+  \MYhref{https://www.oise.utoronto.ca/home/sites/default/files/2023-01/connections-2013-14.pdf\#page=11}{N’gwii
+    Kendaasmin (We’ll Learn Together): Drawing on Indigenous
+    Knowledges to Transform Teaching and Learning in Mathematics and
+    Science}, \MYhref{https://www.oise.utoronto.ca}{Ontario Institute
+    for Studies in Education},
+  \MYhref{https://www.utoronto.ca}{University of Toronto} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2019} & \Me{}, \& Nolan, K.
-  \MYhref{https://www.cmesg.org/wp-content/uploads/2021/06/CMESG-2019-website.pdf\#page=135}{Initiating
-    and Nurturing Collaborations Between Mathematicians and
-    Mathematics Educators}, panel presentation at the
-  \MYhref{https://www.cmesg.org/wp-content/uploads/2021/06/CMESG-2019-website.pdf\#page=135}{2019
-    Annual Meeting of the Canadian Mathematics Education Study Group
-    (CMESG)} %
+  \Year{2014} & \Me{}  Indigenous Mathematics.
+  \MYhref{https://news.umanitoba.ca/minding-the-gap-proactive-indigenous-symposium-to-focus-on-maths-and-sciences/}{Indigenous
+    Math and Science Symposium},
+  \MYhref{https://www.umanitoba.ca}{University of Manitoba} %
+}%
+\StandardPlus{%
   \\ %
-  \Year{2019} & \Me{}.  Word Puzzles in Indigenous Languages,
-  presentation at the Canadian Mathematical Society summer meeting
-  \\
-  \Year{2019} & \Me{}.  Mathematics of Indigenous Games, a talk for
-  high school students at Campbell Collegiate high school in Regina
-  \\
-  \Year{2019} & \Me{}.  MATH 101 for Indigenous Students, presentation
-  at the Canadian Mathematical Society winter meeting %
-  \\ %
-  \Year{2019} & Leung, F.-S., \Me{}, Zazkis, R., \& Marken, K.
-  Looking In, panel presentation at Innovations in New Instructor
-  Training, Banff International Research Station workshop 19w2231
-  \newline %
-  \Website{www.birs.ca/events/2019/2-day-workshops/19w2231/videos/watch/201906220942-Doolittle.html}
-  \\ %
-  \Year{2018} & Russell, G., Bazzul, J., \Me{}, Donald, D., Higgins,
-  M., \& Ji, X.  Exploring Indigenous Spiritualities In-Relation: How
-  Might Science and Math Education Become Different?  Panel at the
-  \MYhref{https://csse-scee.ca/}{Canadian Society for the Study of
-    Education}
-  \MYhref{csse-scee.ca/wp-content/uploads/2018/03/2018_CSSE_PC_Prog_CSSE_20180327_Complete.pdf}{XLVI
-    Annual Conference} %
-  \\ %
-  \Year{2017} & \Me{}.  Harmonics, Nodal Lines, and Acoustic
-  Levitation, keynote presentation at the Treaty 4 Math Fair in Fort
-  Qu’appelle, Saskatchewan %
-  \\ %
-  \Year{2017} & \Me{}.  Transformations, Symmetry, and the
-  Starblanket, a talk for Grade 9 students at Campbell Collegiate high
-  school in Regina %
-  \\ %
-  \Year{2017} & \Me{}.
-  \MYhref{https://bushwakker.com/the-wakker-weekly-issue-1353/}{Science
-    Pub Series: A Short History of Math Formulas Engraved on Granite.}
-  %\MYhref{https://bushwakker.com}{Bushwakker Brewpub}
-  \Website{tinyurl.com/yjj3tkb8} \Website{tinyurl.com/bddvuupj}
-  % https://fnuniv365-my.sharepoint.com/:p:/g/personal/edoolittle_firstnationsuniversity_ca/IQDvWzCHmPuhT7yJRo0xo53sATzPhv7CTgLHmjmI0rIs9Lo?e=6Vrj9y %
-  % https://fnuniv365-my.sharepoint.com/:b:/g/personal/edoolittle_firstnationsuniversity_ca/IQCxe19zpw4dRL0bSG9Ef3eRAbY8oW-hYGVP6vdihXpTSzQ?e=jXnVnP %
-  \\ %
-  \Year{2016} & \Me{}.  From String Figures to the Fields Medal at the
-  6th Aboriginal Students in Math and Science Workshop for Indigenous
-  high school students at Simon Fraser University %
-  \\ %
-  \Year{2016} & \Me{}.  An Exploration of the Fibonacci Sequence at
-  Discover Your Direction, an event to encourage Indigenous grade 10
-  students to attend university %
-  \\ %
-  \Year{2016} & \Me{}.  Indigenous String Figures for the Science
-  Showcase Series, First Nations University %
-  \\ %
-  \Year{2015} & \Me{}.  Indigenous Students of Mathematics, 17th
-  Annual Meeting of Canadian Mathematics Department Chairs %
-  \\ %
-  \Year{2015} & CBC \& \Me{}.  ``Residential Schools Robbed Edward
-  Doolittle of the Mohawk Language.  Then He Reclaimed It.''  CBC
-  Radio, June 4, 2015.
-  \Website{tinyurl.com/www-cbc-ca-radio-asithappens} %
-  %\newline
-  %\Website{www.cbc.ca/radio/asithappens/as-it-happens-thursday-edition-1.3100783/residential-schools-robbed-edward-doolittle-of-the-mohawk-language-then-he-reclaimed-it-1.3101027}
-  \\ %
-  \Year{2015} & \Me{}.  The Development of a Plains Cree Pangrammatic
-  Autogram at STEMfest, an international conference, in Saskatoon %
-  \\ %
-  \Year{2014} & \Me{}.  Cree Syllabic Crosswords, FNUniv Endangered
-  Alphabets conference %
-  \\ %
-  \Year{2014} & \Me{}.  Indigenous Math Education, University of
-  Regina/High School Transitions Committee Joint Professional
-  Development conference %
-  \\ %
-  \Year{2013} & \Me{}.  Mathematics of Planet Earth: Graph Theory of
-  the Food Chain for the Science Camp for Aboriginal Youth, First
-  Nations University
-  \\ %
-  \Year{2013} & \Me{}.  Word Puzzles in Cree at the fourth annual Math
-  and Science for Aboriginal Students conference at Simon Fraser
-  University
-  \\ %
-  \Year{2013} & \Me{}.  Manipulatives in High School Math Education
-  series of workshops for the Yorkton Tribal Council %
-  \\ %
-  \Year{2012} & \Me{}.  Graph Theory in an Indigenous Context, in
-  First Nations Math Education, Banff International Research Station
-  workshop 12w5076 %
-  \newline %
-  \Website{www.birs.ca/events/2012/5-day-workshops/12w5076/videos/watch/201211210914-Doolittle.html} %
-  \\ %
-  \Year{2012} & \Me{}.  Seeing Sounds, Science Camp for Aboriginal
-  Youth, First Nations University %
-  \\ %
-  \Year{2011} & \Me{}.  Mazes and Explorobots for the Science Camp for
-  Aboriginal Youth, First Nations University %
-  \\ %
-  \Year{2010} & \Me{}, Innes, R., \& Wheeler, W.  First Nations
-  University in Crisis roundtable, Native American and Indigenous
-  Studies Association (NAISA) conference, University of Arizona %
-  \newline %
-  \Website{naisa.org/wp-content/uploads/2025/07/2010-NAISA-Program-U-of-Arizona\_0.pdf}
-  \\ %
-  \Year{2010} & \Me{}.  Aboriginal Perspectives in the Saskatchewan
-  Mathematics Curriculum, Emerging Professionalism Conference, Faculty
-  of Education, University of Regina \\ %
-  \Year{2009} & \Me{}.  Music and Signal Processing, presentation to
-  Aboriginal K-12 students at the Kehewin Education Institute \\ %
-  \Year{2009} & \Me{}.  Teaching Aboriginal Perspectives in High
-  School Mathematics at the Sun Country School District Professional
-  Development Conference
-  %\\ %
-  % 2008? Dreamcatching URegina
-  \\ %
-  \Year{2005} & \Me{}.  Building Community through Science Curriculum
-  Actualization, Awasis Conference (organized by the Saskatchewan
-  Teachers’ Federation)
-  %\\ %
-  % 2002/3? CASTS conference Usask
-  \\ %
-  \Year{2002} & \Me{}.  Knots in Aboriginal Mathematics Education,
-  Guest lecture for the Aboriginal Teacher Education Program, Queen’s
-  University
-  \\ %
-  \Year{1998} & \Me{}.  Issues in the Mathematics Education of
-  Aboriginal Students, Engineering Explorations Concordia University
-  \\ %
-  \Year{1998} & \Me{}.  Seeing Sounds, Blueprint for the Future,
-  National Aboriginal Achievement Foundation
-  \\ %
-  \Year{1998} & \Me{}.  Graduation Address, Grand River Post-Secondary
-  Education student recognition dinner
-  \\ %
-  \Year{1997} & \Me{}.  Experiences of Indigenous Students, Native
-  Science Dialogue, University of Toronto
-  \\ %
-  \Year{1997} & \Me{}.  Mathematics as a Spiritual Endeavour,
-  Aboriginal Youth Career Symposium
-  \\
-  \Year{1996} & \Me{}.  Introduction of Hopi filmmaker Victor
-  Masayesva Jr., Editing Aboriginal Oral Texts: the thirty-second
-  annual Conference on Editorial Problems, University of Toronto
-  \Website{coilink.org/20.500.12592/xdq1t6}
-  \\
-  \Year{1995} & \Me{}.  Native Mathematics, Native Issues Seminar,
-  First Nations House, University of Toronto
-  \\
-  \Year{1995} & \Me{}.  Native Mathematics Education, Native Science
-  Teachers Camp, University of Toronto
+  \Year{2006} & \Me{}  Mathematics as Medicine.  Plenary speaker,
+  \MYhref{https://www.cmesg.org/wp-content/uploads/2015/01/CMESG-2006-Program.pdf\#page=31}{30\textsuperscript{th}
+    Annual Meeting of the Canadian Mathematics Education Study Group},
+  \MYhref{https://ucalgary.ca}{University of Calgary} %
+  \Website{www.cmesg.org/wp-content/uploads/2015/01/CMESG2006.pdf\#page=31} %
+}%
 \end{EntriesTableYear}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Selected Teaching Experience}
+\section{Supervision and Mentorship}
+\begin{EntriesTableDuration}
+  %\Duration{2025}{2026} & Varvara Maliutina, Honours BSc in Computer
+  %Science and Mathematics \MYhref{https://www.fnuniv.ca}{First Nations
+  %  University of Canada} (\textbf{Co-supervisor}) %
+  %\\ %
+  \Duration{2026}{\Ongoing} & Layne Burns, PhD in Mathematics,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Co-supervisor}) %
+  \\ %
+  \Duration{2024}{2026} & Layne Burns, MSc in Mathematics,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Co-supervisor}) %
+  \\ %
+  \Duration{2024}{2026} & Whitney Ogle, MA in Indigenous
+  Education, \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Committee Member}) %
+\StandardPlus{%
+  \\ %
+  \Duration{2023}{2024} & Layne Burns,
+  \MYhref{https://www.nserc-crsng.gc.ca}{Natural Sciences and
+    Engineering Research Council (NSERC)}
+  \MYhref{https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp}{Undergraduate
+    Student Research Award (USRA)} in Mathematics,
+  \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}
+  (\textbf{Supervisor}) %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2023}{\Ongoing} & John Porrit, PhD in Mathematics
+  Education, \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Co-supervisor}) %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2023}{\Ongoing} & Ehdaa Matia, PhD in Mathematics
+  Education, \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Committee Member}) %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2022}{2023} & Shana Graham, Postdoctoral Fellowship,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Co-supervisor}) %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2022} & Myron Medina, PhD in Curriculum Studies,
+  \MYhref{https://www.ubc.ca}{University of British Columbia}
+  (\textbf{External Examiner}) %
+  \Website{open.library.ubc.ca/media/download/pdf/24/1.0421274/4} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2020}{2026} & Tannen Acoose, PhD in Statistics,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Committee Member}) %
+  \Website{uregina.scholaris.ca/items/1aea93ca-b5a5-4655-b408-c6f02c96abc8} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2018} & Vanessa Braun, MA in Curriculum and Instruction,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{External Examiner}) %
+  \Website{ourspace.uregina.ca/server/api/core/bitstreams/17ba3eee-6a3b-40aa-add6-4fe95b865431/content} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2017}{2020} & Shana Graham, PhD in Education,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Committee Member}) %
+  \Website{ourspace.uregina.ca/server/api/core/bitstreams/8facba27-f8f1-4d29-b47b-e0d2e7634000/content} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2012}{2017} & Tannen Acoose, MSc in Mathematics,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Co-supervisor}) %
+  \Website{ourspace.uregina.ca/server/api/core/bitstreams/8fe04ddf-4683-467a-837c-220914dcacc0/content} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2003}{2005} & Meseret Bowden, MSc in Mathematics,
+  \MYhref{https://www.uregina.ca}{University of Regina}
+  (\textbf{Supervisor}) %
+  %\newline
+  %\Website{www.uregina.ca/science/mathstat/research/student-theses.html}
+}%
+\end{EntriesTableDuration}
 
+\section{Teaching Innovation and Curriculum Development}
+I teach calculus and applied statistics in live online classes and develop
+\href{https://github.com/edoolittle/calculus-1}{open Calculus I materials},
+including lecture slides, problem sets and worked solutions.
+My teaching also includes adult mathematics in Onion Lake and Piapot
+First Nations and mathematics education for future teachers in York
+University's Waaban Indigenous Education Program.
+
+\ifnum\CVEdition>1
+\section{Selected Teaching Experience}
 \begin{EntriesTableDuration}
   \Year{2023} & \textbf{Sessional Lecturer}, EDPJ/EDJI 1100
   (Mathematics Education for Primary/Junior/Intermediate) for the
@@ -1642,17 +1286,150 @@
   \Duration{1986}{1996} & \textbf{Teaching Assistant}, Department of
   Mathematics, University of Toronto %
 \end{EntriesTableDuration}
+\fi
 
+\ifnum\CVEdition>1
+\section{Open Educational Resources}
+\begin{EntriesTableYear}
+  \Year{2025} & \textbf{Calculus I}, resources including Beamer
+  slides, problem sets, and solutions, for use in conjunction with
+  Stewart Calculus.  \GitHub{edoolittle/calculus-1}
+\end{EntriesTableYear}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifnum\CVEdition>1
+\section{Open Software}
+\begin{EntriesTableYear}
+  \Year{2026} & \textbf{Emacs Solutions}, solutions to a wide variety
+  of problems, issues, and extensions related to the editor Emacs.
+  \newline %
+  \GitHub{edoolittle/emacs-solutions} %
+  \\ %
+  \Year{2026} & \textbf{Wowee}, Windows Operating With Emacs
+  Enhancements, enabling Emacs-like commands and keybinds in Windows,
+  and hyper key shortcuts. \GitHub{edoolittle/wowee} %
+  \\ %
+  \Year{2025} & \textbf{Curriculum Vitae}, adaptation of a GitHub
+  template for developing a readable curriculum vitae in \LaTeX. %
+  \newline %
+  \GitHub{edoolittle/cv} %
+  \\ %
+  \Year{2025} & \textbf{Office Macros}, Visual Basic for Applications
+  macros for use with Microsoft Office applications including Outlook.
+  \GitHub{edoolittle/officeMacros}
+\end{EntriesTableYear}
+\fi
+
+\section{Peer Review and Editorial Work}
+\begin{EntriesTableDuration}
+  \Year{2025} & \textbf{Chair},
+  \MYhref{https://www.innovation.ca/apply-manage-awards/our-review-process}{Expert
+    Committee}, \MYhref{https://www.innovation.ca}{Canada Foundation
+    for Innovation (CFI)} \Website{www.innovation.ca} %
+  \\ %
+  \Duration{2024}{\Ongoing} & \textbf{Guest Editor},
+  \MYhref{https://www.mdpi.com/journal/education/about?gad_source=1\&gad_campaignid=22606032410}{\textit{Education
+      Sciences}} special issue
+  \MYhref{https://www.mdpi.com/journal/education/special_issues/THJA7SLWC2}{Indigenous
+    Pedagogies and Perspectives in STEM and Mathematics Education:
+    Learning that Supports the Well-Being of Self, Family, Community,
+    Land, and Ancestors} %
+  \Website{www.mdpi.com/journal/education/special\_issues/THJA7SLWC2} %
+\StandardPlus{%
+  \\ %
+  \Year{2024} & \textbf{Referee},
+  \MYhref{https://link.springer.com/journal/10763}{\textit{International
+      Journal of Science and Mathematics Education}} %
+  \Website{springer.com/journal/10763} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2022} & \textbf{Peer Review Member},
+  \MYhref{https://www.researchnet-recherchenet.ca/rnr16/vwOpprtntyDtls.do?prog=3635}{First
+    Nations Biobanking and Genomic Research} committee,
+  \MYhref{https://cihr-irsc.gc.ca/e/193.html}{Canadian Institutes of
+    Health Research (CIHR)}
+  \Website{www.researchnet-recherchenet.ca/rnr16/vwOpprtntyDtls.do?prog=3635} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2020} & \textbf{Referee} for the
+  \MYhref{https://esj.usask.ca/index.php/esj}{\textit{Engaged Scholar
+      Journal: Community-Based Research, Teaching and Learning}}
+  special issue on
+  \MYhref{https://esj.usask.ca/index.php/esj/issue/view/5160}{Indigenous
+    and Trans-Systemic Knowledge Systems} %
+  \Website{esj.usask.ca/index.php/esj/issue/view/5160} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2018} & \textbf{Referee} for the
+  \MYhref{pubs.lib.umn.edu/index.php/mjum/}{\textit{Minnesota Journal
+      of Undergraduate Mathematics}}
+  \Website{pubs.lib.umn.edu/index.php/mjum/} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2016}{2017} & \textbf{Referee},
+  \MYhref{https://link.springer.com/journal/42330}{\textit{Canadian
+      J.~of Science, Mathematics, and Technology Education}}
+  \Website{springer.com/journal/42330} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2014} & \textbf{Referee},
+  \MYhref{https://journals.uregina.ca/ineducation}{\textit{in
+      education}} journal \Website{journals.uregina.ca/ineducation} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2012} & \textbf{Member},
+  \MYhref{https://www.innovation.ca/apply-manage-awards/our-review-process}{Multidisciplinary
+    Assessment Committee (MAC)}, \MYhref{https://www.innovation.ca}{Canada
+    Foundation for Innovation (CFI)} %
+  \Website{www.innovation.ca} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2012} & \textbf{Member}, Insight Grants Selection Committee
+  (Aboriginal Research), \MYhref{https://www.sshrc-crsh.gc.ca}{Social
+    Sciences and Humanities Research Council (SSHRC)}
+  \Website{sshrc-crsh.gc.ca} %
+}%
+\StandardPlus{%
+  \\ %
+  \Year{2009} & \textbf{Referee},
+  \MYhref{https://link.springer.com/journal/42330}{\textit{Canadian
+      Journal of Science, Mathematics, and Technology Education}}
+  special issue
+  \MYhref{https://link.springer.com/journal/42330/volumes-and-issues/9-3}{Indigenous
+    Science Education From Place} %: Best Practices on Turtle Island} %
+  %\newline %
+  \Website{link.springer.com/journal/42330/volumes-and-issues/9-3}
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{2005}{2009} & \textbf{Reviewer} for
+  \MYhref{https://www.pearsoncanadaschool.com/Math/products/mms-wncp-k-9.html}{Math
+    Makes Sense --- Pearson WNCP Edition, K--9},
+  \MYhref{https://www.pearsoncanadaschool.com/}{Pearson Canada} %
+  \Website{www.pearsoncanadaschool.com/Math/products/mms-wncp-k-9.html} %
+}%
+\StandardPlus{%
+  \\ %
+  \Duration{1996}{1997} & \textbf{Language Editor} for Ivrii,
+  V. \textit{Microlocal Analysis and Precise Spectral Asymptotics}.
+  Springer. %
+}%
+\end{EntriesTableDuration}
+
 \section{Selected Community Service}
-
 \begin{EntriesTableDuration}
   \Duration{2023}{2025} & \textbf{Member},
   \MYhref{https://www.urfa.ca/files/2022-2028-FNUniv-Academic-\%E2\%80\%94-CBA.pdf\#page=156}{Academic
     Performance Review Committee},
   \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}
-  \Website{www.fnuniv.ca} %
+   %
   \\ %
   \Duration{2023}{2024} & \textbf{Member},
   \MYhref{https://event.fourwaves.com/2024tiisc/pages/8c2de33c-254b-4cc1-a379-dfc8e2621e19}{Local
@@ -1661,46 +1438,60 @@
     Indigenous Science Conference},
   \MYhref{https://www.uregina.ca}{University of Regina} and
   \MYhref{https://www.fnuniv.ca}{First Nations University of Canada} %
-  \newline %
   \Website{event.fourwaves.com/2024tiisc/pages/8c2de33c-254b-4cc1-a379-dfc8e2621e19} % 
   \\ %
   \Duration{2022}{2024} & \textbf{Executive Member},
   \MYhref{https://www.cmesg.org}{Canadian Mathematics Education Study
     Group} \Website{www.cmesg.org} %
+\StandardPlus{%
   \\ %
   \Duration{2021}{\Ongoing} & \textbf{Committee Member},
   \MYhref{https://www.pims.math.ca/people/committees/indigenous-engagement-committee}{Indigenous
     Engagement Committee}, \MYhref{https://www.pims.math.ca/}{Pacific
     Institute for the Mathematical Sciences (PIMS)}
   \Website{www.pims.math.ca/people/committees/indigenous-engagement-committee} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2021}{\Ongoing} & \textbf{Member}, Canada Jay Mathematical
   Competition committee, Canadian Mathematical Society %
-  \newline %
   \Website{cms.math.ca/competitions/cjmc/} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2020}{2027} & \textbf{Member},
   \MYhref{https://cms.math.ca/about-the-cms/governance/committees/\#rmc}{Mathematics
     and Reconciliation Committee},
   \MYhref{https://cms.math.ca/}{Canadian Mathematical Society} %
-  \newline %
   \Website{cms.math.ca/about-the-cms/governance/committees/\#rmc} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2019}{\Ongoing} & \textbf{Member}, Bargaining Team, First
   Nations University of Canada Academic Bargaining Unit, University of
   Regina Faculty Association \Website{www.urfa.ca} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2018}{2022} & \textbf{Mentor}, Verna J. Kirkness
   Foundation program \Website{www.vernajkirkness.org} %
+}%
+\StandardPlus{%
   \\ %
   \Year{2018} & \textbf{Judge}, Yakutia International Science Fair in
   Yakutsk, Russia \Website{ysf.lensky-kray.ru/en/} %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2017}{2025} & \textbf{Judge}, and \textbf{Chair of a
     Judging Group}, Canada Wide Science Fair \Website{cwsf-espc.ca} %
+}%
+\StandardPlus{%
   \\ %
   \Year{2017} & \textbf{Judge}, File Hills Qu'appelle Tribal Council
   Science Fair %
+}%
+\StandardPlus{%
   \\ %
   \Year{2017} & \textbf{Judge}, Treaty 4 Math Fair %
   % \\
@@ -1708,55 +1499,78 @@
   % Mathematics, a group of academics, educators, and administrators
   % developing Indigenous math curriculum and policy proposals for the
   % next round of K-12 math curriculum revision in Saskatchewan.
+}%
+\StandardPlus{%
   \\ %
   \Duration{2015}{\Ongoing} & \textbf{Member}, Pension and Benefits
   Committee, First Nations University of Canada
-  \Website{www.fnuniv.ca} %
+   %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2015}{2017} & \textbf{Secretary/Treasurer}, Native
   Heritage Foundation of Canada %
+}%
+\StandardPlus{%
   \\ %
   \Duration{2013}{2014} & \textbf{Chair}, First Nations Environmental
   Contaminants Program (FNECP) Selection Committee %
-  \newline %
   \Website{www.sac-isc.gc.ca/eng/1583779185601/1583779243216}
+}%
+\StandardPlus{%
   \\ %
   \Year{2010} & \textbf{Tax Policy Consultant}, Chiefs of Ontario
   \Website{chiefs-of-ontario.org} %
+}%
+\StandardPlus{%
   \\ %
   \Year{2010} & \textbf{Member}, Academic Reform Task Force, First
-  Nations University of Canada \Website{www.fnuniv.ca} %
+  Nations University of Canada  %
+}%
+\StandardPlus{%
   \\ %
   \Year{2010} & \textbf{Webmaster}, \textit{Fund First Nations
     University Now!} blog \Website{fnuniv.wordpress.com} %
+}%
+\FullOnly{%
   \\ %
   \Year{2007} & \textbf{Mentor},
   \MYhref{https://cms.math.ca/competitions/imo/}{Canada’s
     International Math Olympiad} team
   \Website{www.birs.ca/events/2007/summer-schools/07ss005} %
+}%
+\FullOnly{%
   \\ %
   \Duration{2006}{2008} & \textbf{Member}, Canadian Mathematical
   Olympiad committee \Website{cms.math.ca/competitions/cmo/} %
+}%
+\FullOnly{%
   \\ %
   \Duration{2003}{2005} & \textbf{Member},
   \MYhref{https://governingcouncil.utoronto.ca/system/files/import-files/a1108-05ii1127.pdf\#page=58}{President’s
     International Alumni Council},
   \MYhref{https://www.utoronto.ca}{University of Toronto}
-  \Website{www.utoronto.ca} %
+   %
+}%
+\FullOnly{%
   \\ %
   \Duration{1999}{2002} & \textbf{Member}, National Aboriginal
   Achievement Foundation Postsecondary Awards Jury %
   %
   % 1997 Named one of the “Great Minds at the University of Toronto”
   % as part of their $300M fundraising campaign
+}%
+\FullOnly{%
   \\ %
   \Duration{1996}{1997} & \textbf{Graduate Student Representative},
   Aboriginal Advisory Council, University of Toronto
-  \Website{www.utoronto.ca} %
+   %
+}%
+\FullOnly{%
   \\ %
   \Duration{1991}{1992} & \textbf{Member}, Presidential Advisory
   Committee on Race Relations and Anti-Racism Initiatives, University
-  of Toronto \Website{www.utoronto.ca} %
+  of Toronto  %
   %
   % 1991-1992 Advisory Committee on the Appointment of the Warden of
   % Hart House
@@ -1771,12 +1585,409 @@
   %
   % 1987-1988 President, Mathematics and Statistics Student Union,
   % University of Toronto
+}%
 \end{EntriesTableDuration}
 
+\ifnum\CVEdition>1
+\section{Selected Presentations, Workshops, and Other Media}
+\begin{EntriesTableYear}
+  \Year{2026} & Fonstad, T., Yost, C., \Me{} \& Herman, D.  The
+  Collaboration Between the Newly Funded UNENE/Fedoruk Research
+  Chairs.  NuclearFACTS conference, Sylvia Fedoruk Canadian Centre for
+  Nuclear Innovation.  %
+  \\ %
+  \Year{2026} & \Me{} \&
+  \MYhref{https://sungyeon-hong.github.io/}{Hong, S}.
+  \MYhref{https://kuberknots.com/episodes/ep-007.html}{Mathematics as
+    Relationships}.  Interview for podcast
+  \MYhref{https://kuberknots.com/}{Kuberknots | Voyage into
+    Cybernetics}.  \Website{kuberknots.com/episodes/ep-007.html} %
+  \\ %
+  \Year{2026} & \Me{} \& Vakharia, V.  Math is a spiritual practice \&
+  here's the proof w/ Edward Doolittle.
+  \MYhref{https://www.maththerapypodcast.com/}{Math Therapy podcast}.
+  \href{https://www.maththerapypodcast.com/1734392/episodes/19100695-math-is-a-spiritual-practice-here-s-the-proof-w-edward-doolittle}{https://www.maththerapypodcast.com/1734392/episodes/19100695-math-is-a-spiritual-practice...} %
+  \\ %
+  \Year{2025} & \Me{}  Rotations in Indigenous Mathematics and in
+  Mathematics Education.  Talk at
+  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{The
+    Math Bundle}, \MYhref{https://www.birs.ca}{Banff International
+    Research Station (BIRS)} workshop
+  \MYhref{https://www.birs.ca/events/2025/5-day-workshops/25w5472}{25w5472} %
+  \Website{www.birs.ca/events/2025/5-day-workshops/25w5472/videos/watch/202507071330-Doolittle.html} %
+  \\ %
+  \Year{2025} & \Me{}  Indigenous Students and Mathematics
+  Competitions,
+  \MYhref{https://www2.cms.math.ca/Events/summer25/sessions\_scientific\#mue}{Math
+    Unity: Enhancing Diversity in Mathematics Through Outreach},
+  \MYhref{https://summer25.cms.math.ca/}{2025 Canadian Mathematical
+    Society Summer Meeting} %
+  \\ %
+  \Year{2025} & \Me{}
+  \MYhref{https://ssc.ca/en/meeting/annual/presentation/indigenous-games-statistics-education-and-research}{Indigenous
+    Games in Statistics Education and Research},
+  \MYhref{https://ssc.ca/en/meeting/annual/session/indigenizing-statistics-curriculum}{Indigenizing
+    the statistics curriculum},
+  \MYhref{https://ssc.ca/en/meetings/annual/2025-ssc-annual-meeting-saskatoon}{2025
+    Statistical Society of Canada Annual Meeting}
+  \Website{tinyurl.com/indigenous-games-stats-ed-pptx} %
+  \\ %
+  \Year{2025} & \Me{}
+  \MYhref{https://drive.google.com/file/d/1sM3tuSD0C7mHwZgEpOHXExd5k-6A2t92/view?\#page=32}{Division
+    with Remainder: Indigenous Perspectives}.
+  \MYhref{https://sites.google.com/view/ucalgary-amd2025/home}{Alberta
+    Mathematics Dialogue 2025}, University of Calgary
+  \Website{tinyurl.com/division-with-remainder-pptx} %
+  \\ %
+  \Year{2025} & \Me{}  Tips and Tricks for UR Courses.  FNUniv
+  Instructors Lunch and Learn, \MYhref{https://www.fnuniv.ca/}{First
+    Nations University of Canada}
+  \Website{urcourses.uregina.ca/mod/page/view.php?id=2932292\&forceview=1}
+  % also include one I did on LaTeX, and on Zotero
+  \\ %
+  \Year{2025} & \Me{}  Mathematics as Story.
+  \MYhref{https://arts-sciences.buffalo.edu/indigenous-studies/news-events/storytellers-conference.html}{Storytelling
+    through Art, Language, and Action},
+  \MYhref{https://www.ub-connect.com/s/1703/alumni/index.aspx?sid=1703\&pgid=5146\&gid=2\&cid=8945\&ecid=8945\&post\_id=0}{15\textsuperscript{th}
+    Annual Storytellers Conference},
+  \MYhref{https://arts-sciences.buffalo.edu/indigenous-studies.html}{Department
+    of Indigenous Studies},
+  \MYhref{https://www.suny.edu/campuses/buffalo/}{State University of
+    New York at Buffalo} %
+  \\ %
+  \Year{2024} & \Me{}  String Figures and Knots.
+  \MYhref{https://atsima.com/}{Aboriginal and Torres Strait Islander
+    Mathematics Alliance (ATSIMA)}
+  \MYhref{https://atsima.com/stem-steam-camps/}{STEM Camp},
+  \MYhref{https://www.birrigai.act.edu.au/}{Birrigai Outdoor School},
+  Australian Capital Territory %
+  %\Website{https://atsima.com/stem-steam-camps/}
+  %\\ %
+  % TODO: Talk at Newcastle
+  % TODO: Talk at University of Queensland
+  % TODO: CMS 2024 in Vancouver
+  \\ %
+  \Year{2024} & \Me{}  Presenter and Organizer for
+  \MYhref{https://carmamaths.org/meetings/ium3/}{Indigenising
+    University Mathematics 3} international conference held at
+  \MYhref{https://www.latrobe.edu.au/}{La Trobe University},
+  Melbourne, Australia
+  \\ %
+  \Year{2023} & \Me{}  Better Living Through Combinatorics.  Topic
+  Session at the
+  \MYhref{https://www.cmesg.org/wp-content/uploads/2024/02/CMESG-2023-Program.doc.pdf}{47\textsuperscript{th}
+    Annual Meeting} of the \MYhref{https://www.cmesg.org}{Canadian
+    Math Education Study Group}
+  \\ %
+  \Year{2023} & \Me{}, \Florence{}., \Cynthia{}., \& \Jennifer{}.
+  (2023, September 1).  Indigenous Math Podcast 1 (No. 1) [Broadcast].
+  \MYhref{https://www.cfnuradio.ca}{CFNU Radio},
+  \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}.
+  \Website{www.cfnuradio.ca/voices/} %
+  % \\ %
+  % CMS mathematics in mathematics education ... was it 2023
+  \\ %
+  \Year{2023} & \Me{}, \& Czuy, K. (2023, June 3).  Mathematics is
+  Creation, Being, \& Medicine (No. 15) [Broadcast].
+  \MYhref{https://www.relationalsciencecircle.com/ancestralscience}{Ancestral
+    Science Podcast},
+  \MYhref{https://www.relationalsciencecircle.com/}{Relational Science
+    Circle}
+  \Website{open.spotify.com/episode/21oDjAQvZIOVWIIRh3CaKS} %
+  \\ %
+  \Year{2022} & \Me{} Indigenous Maths, Global Math, and Indigenizing
+  Mathematics.  \MYhref{https://www.yorku.ca/research/cikl/}{The
+    Centre for Indigenous Knowledges and Languages (CIKL)}, and the
+  \MYhref{https://www.yorku.ca/science/mathstats/}{Department of
+    Mathematics and Statistics}, \MYhref{https://www.yorku.ca/}{York
+    University} %
+  \newline %
+  % extremely low quality recording
+  \Website{www.youtube.com/watch?v=ptk\_\_Ga43Wg} %
+  \\ %
+  \Year{2022} & \Me{} Presenter and Organizer for
+  \MYhref{https://www.ium2022.org/}{Indigenizing University
+    Mathematics 2} international conference held at
+  \MYhref{https://www.fnuniv.ca}{First Nations University of Canada}
+  and Yamuloong Centre, Garden Suburb, Australia %
+  \\ %
+  \Year{2022} & \Me{}  Bridging Indigenous Mathematics and Global
+  Mathematics.
+  \MYhref{https://event.fourwaves.com/turtleisland2022/}{Turtle Island
+    Indigenous Science Conference 2022},
+  \MYhref{https://umanitoba.ca}{University of Manitoba} %
+  \\ %
+  \Year{2022} & \Me{}, \Gale{}., \& \Kathryn{}.  ‘Tent Talk’ on Indigenous
+  Mathematics.  Teaching and Learning Here and Now 2022 conference at
+  the \MYhref{https://www.uregina.ca}{University of Regina} %
+  \\ %
+  \Year{2022} & \Me{}, \& Native Stories.  (2022, April 3).
+  \MYhref{https://indigenousmathematicians.org/podcast/}{Indigenous
+    Mathematicians Podcast: Edward Doolittle} [Broadcast]
+  \Website{nativestories.org/indigenous-mathematicians-edward-doolittle/} %
+  \\ %
+  \Year{2022} & \Me{}
+  \MYhref{https://researchcentres.wlu.ca/ms2discovery-interdisciplinary-research-institute/news/2022/winter/mathematics-and-reconciliation.html}{Mathematics
+    and Reconciliation}.
+  \MYhref{https://researchcentres.wlu.ca/ms2discovery-interdisciplinary-research-institute/index.html}{Interdisciplinary
+    Research Institute for Mathematical and Statistical Modelling in
+    Scientific Discovery, Innovation and Sustainability
+    (MS2Discovery)}, \MYhref{https://www.wlu.ca/}{Wilfrid Laurier
+    University} %
+  %\\ %
+  % Indigenizing univ math CMS 2021 https://notes.math.ca/wp-content/uploads/2022/02/Indigenizing-Mathematics-2.pdf
+  \\ %
+  \Year{2021} & \Me{}
+  \MYhref{https://drive.google.com/file/d/1xo4\_rcOyYQRDiWs-vaeNS1KRm2TcREFl/view}{Indigenizing
+    Mathematics},
+  \MYhref{https://www.math.utoronto.ca/~ila/equityforum.html}{University
+    of Toronto Mathematics Department Equity Forum} %
+  % https://drive.google.com/file/d/1xo4_rcOyYQRDiWs-vaeNS1KRm2TcREFl/view %
+  \\ %
+  \Year{2021} & Leung, F-S, Radzimski, V, \& \Me{}  Reimagining
+  Authentic Mathematical Tasks Non-STEM Majors,
+  \MYhref{http://www.fields.utoronto.ca/activities/21-22/meforum-Nov}{Paper
+    Panel Presentation A}, \MYhref{https://fields.utoronto.ca}{Fields}
+  \MYhref{http://www.fields.utoronto.ca/activities/workshops/mathed-forum}{MathEd
+    Forum}:
+  \MYhref{http://www.fields.utoronto.ca/activities/21-22/meforum-Nov}{(Re)imagining
+    the M in STEM} %
+  \\ %
+  \Year{2020} & \Me{}  Online presentation on Indigenous mathematics
+  for Teachers for the \MYhref{https://www.fsin.ca/}{Federation of
+    Sovereign Indigenous Nations (FSIN)}, Saskatchewan %
+  \\ %
+  \Year{2020} & \Me{}  Indigenizing math education at the
+  post-secondary level, Online presentation for
+  \MYhref{https://langara.ca/}{Langara College} %
+  \\ %
+  \Year{2019} & \Me{}, \& Russell, G.  Mathematics as a Tool for
+  Colonization, keynote presentation at
+  \MYhref{https://csse-scee.ca/wp-content/uploads/2019/01/CACS_ProvokingCurriculum2019_CFP_E.pdf}{Provoking
+    Curriculum 2019},
+  \MYhref{https://www.uregina.ca/education/}{Faculty of Education},
+  \MYhref{https://www.uregina.ca}{University of Regina} %
+  %\Website{viewer.joomag.com/education-news-spring-2019/0753087001637684188/p15}
+  \\ %
+  \Year{2019} & \Me{}, \& Nolan, K.
+  \MYhref{https://www.cmesg.org/wp-content/uploads/2021/06/CMESG-2019-website.pdf\#page=135}{Initiating
+    and Nurturing Collaborations Between Mathematicians and
+    Mathematics Educators}, panel presentation at the
+  \MYhref{https://www.cmesg.org/wp-content/uploads/2021/06/CMESG-2019-website.pdf\#page=135}{2019
+    Annual Meeting of the Canadian Mathematics Education Study Group
+    (CMESG)} %
+  \\ %
+  \Year{2019} & \Me{}  Word Puzzles in Indigenous Languages,
+  presentation at the Canadian Mathematical Society summer meeting
+  \\ %
+  \Year{2019} & \Me{}  Mathematics of Indigenous Games, a talk for
+  high school students at Campbell Collegiate high school in Regina
+  \\ %
+  \Year{2019} & \Me{}  MATH 101 for Indigenous Students, presentation
+  at the Canadian Mathematical Society winter meeting %
+  \\ %
+  \Year{2019} & Leung, F.-S., \Me{}, Zazkis, R., \& Marken, K.
+  Looking In, panel presentation at Innovations in New Instructor
+  Training, Banff International Research Station workshop 19w2231
+  \Website{www.birs.ca/events/2019/2-day-workshops/19w2231/videos/watch/201906220942-Doolittle.html}
+\FullOnly{%
+  \\ %
+  \Year{2018} & Russell, G., Bazzul, J., \Me{}, Donald, D., Higgins,
+  M., \& Ji, X.  Exploring Indigenous Spiritualities In-Relation: How
+  Might Science and Math Education Become Different?  Panel at the
+  \MYhref{https://csse-scee.ca/}{Canadian Society for the Study of
+    Education}
+  \MYhref{csse-scee.ca/wp-content/uploads/2018/03/2018_CSSE_PC_Prog_CSSE_20180327_Complete.pdf}{XLVI
+    Annual Conference} %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2017} & \Me{}  Harmonics, Nodal Lines, and Acoustic
+  Levitation, keynote presentation at the Treaty 4 Math Fair in Fort
+  Qu’appelle, Saskatchewan %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2017} & \Me{}  Transformations, Symmetry, and the
+  Starblanket, a talk for Grade 9 students at Campbell Collegiate high
+  school in Regina %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2017} & \Me{}
+  \MYhref{https://bushwakker.com/the-wakker-weekly-issue-1353/}{Science
+    Pub Series: A Short History of Math Formulas Engraved on Granite.}
+  %\MYhref{https://bushwakker.com}{Bushwakker Brewpub}
+  \Website{tinyurl.com/yjj3tkb8} \Website{tinyurl.com/bddvuupj}
+  % https://fnuniv365-my.sharepoint.com/:p:/g/personal/edoolittle_firstnationsuniversity_ca/IQDvWzCHmPuhT7yJRo0xo53sATzPhv7CTgLHmjmI0rIs9Lo?e=6Vrj9y %
+  % https://fnuniv365-my.sharepoint.com/:b:/g/personal/edoolittle_firstnationsuniversity_ca/IQCxe19zpw4dRL0bSG9Ef3eRAbY8oW-hYGVP6vdihXpTSzQ?e=jXnVnP %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2016} & \Me{}  From String Figures to the Fields Medal at the
+  6th Aboriginal Students in Math and Science Workshop for Indigenous
+  high school students at Simon Fraser University %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2016} & \Me{}  An Exploration of the Fibonacci Sequence at
+  Discover Your Direction, an event to encourage Indigenous grade 10
+  students to attend university %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2016} & \Me{}  Indigenous String Figures for the Science
+  Showcase Series, First Nations University %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2015} & \Me{}  Indigenous Students of Mathematics, 17th
+  Annual Meeting of Canadian Mathematics Department Chairs %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2015} & CBC \& \Me{}  ``Residential Schools Robbed Edward
+  Doolittle of the Mohawk Language.  Then He Reclaimed It.''  CBC
+  Radio, June 4, 2015.
+  \Website{tinyurl.com/www-cbc-ca-radio-asithappens} %
+  %\newline
+  %\Website{www.cbc.ca/radio/asithappens/as-it-happens-thursday-edition-1.3100783/residential-schools-robbed-edward-doolittle-of-the-mohawk-language-then-he-reclaimed-it-1.3101027}
+}%
+\FullOnly{%
+  \\ %
+  \Year{2015} & \Me{}  The Development of a Plains Cree Pangrammatic
+  Autogram at STEMfest, an international conference, in Saskatoon %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2014} & \Me{}  Cree Syllabic Crosswords, FNUniv Endangered
+  Alphabets conference %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2014} & \Me{}  Indigenous Math Education, University of
+  Regina/High School Transitions Committee Joint Professional
+  Development conference %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2013} & \Me{}  Mathematics of Planet Earth: Graph Theory of
+  the Food Chain for the Science Camp for Aboriginal Youth, First
+  Nations University
+}%
+\FullOnly{%
+  \\ %
+  \Year{2013} & \Me{}  Word Puzzles in Cree at the fourth annual Math
+  and Science for Aboriginal Students conference at Simon Fraser
+  University
+}%
+\FullOnly{%
+  \\ %
+  \Year{2013} & \Me{}  Manipulatives in High School Math Education
+  series of workshops for the Yorkton Tribal Council %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2012} & \Me{}  Graph Theory in an Indigenous Context, in
+  First Nations Math Education, Banff International Research Station
+  workshop 12w5076 %
+  \Website{www.birs.ca/events/2012/5-day-workshops/12w5076/videos/watch/201211210914-Doolittle.html} %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2012} & \Me{}  Seeing Sounds, Science Camp for Aboriginal
+  Youth, First Nations University %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2011} & \Me{}  Mazes and Explorobots for the Science Camp for
+  Aboriginal Youth, First Nations University %
+}%
+\FullOnly{%
+  \\ %
+  \Year{2010} & \Me{}, Innes, R., \& Wheeler, W.  First Nations
+  University in Crisis roundtable, Native American and Indigenous
+  Studies Association (NAISA) conference, University of Arizona %
+  \Website{naisa.org/wp-content/uploads/2025/07/2010-NAISA-Program-U-of-Arizona\_0.pdf}
+}%
+\FullOnly{%
+  \\ %
+  \Year{2010} & \Me{}  Aboriginal Perspectives in the Saskatchewan
+  Mathematics Curriculum, Emerging Professionalism Conference, Faculty
+  of Education, University of Regina \\ %
+  \Year{2009} & \Me{}  Music and Signal Processing, presentation to
+  Aboriginal K-12 students at the Kehewin Education Institute \\ %
+  \Year{2009} & \Me{}  Teaching Aboriginal Perspectives in High
+  School Mathematics at the Sun Country School District Professional
+  Development Conference
+  %\\ %
+  % 2008? Dreamcatching URegina
+}%
+\FullOnly{%
+  \\ %
+  \Year{2005} & \Me{}  Building Community through Science Curriculum
+  Actualization, Awasis Conference (organized by the Saskatchewan
+  Teachers’ Federation)
+  %\\ %
+  % 2002/3? CASTS conference Usask
+}%
+\FullOnly{%
+  \\ %
+  \Year{2002} & \Me{}  Knots in Aboriginal Mathematics Education,
+  Guest lecture for the Aboriginal Teacher Education Program, Queen’s
+  University
+}%
+\FullOnly{%
+  \\ %
+  \Year{1998} & \Me{}  Issues in the Mathematics Education of
+  Aboriginal Students, Engineering Explorations Concordia University
+}%
+\FullOnly{%
+  \\ %
+  \Year{1998} & \Me{}  Seeing Sounds, Blueprint for the Future,
+  National Aboriginal Achievement Foundation
+}%
+\FullOnly{%
+  \\ %
+  \Year{1998} & \Me{}  Graduation Address, Grand River Post-Secondary
+  Education student recognition dinner
+}%
+\FullOnly{%
+  \\ %
+  \Year{1997} & \Me{}  Experiences of Indigenous Students, Native
+  Science Dialogue, University of Toronto
+}%
+\FullOnly{%
+  \\ %
+  \Year{1997} & \Me{}  Mathematics as a Spiritual Endeavour,
+  Aboriginal Youth Career Symposium
+}%
+\FullOnly{%
+  \\ %
+  \Year{1996} & \Me{}  Introduction of Hopi filmmaker Victor
+  Masayesva Jr., Editing Aboriginal Oral Texts: the thirty-second
+  annual Conference on Editorial Problems, University of Toronto
+  \Website{coilink.org/20.500.12592/xdq1t6}
+}%
+\FullOnly{%
+  \\ %
+  \Year{1995} & \Me{}  Native Mathematics, Native Issues Seminar,
+  First Nations House, University of Toronto
+}%
+\FullOnly{%
+  \\ %
+  \Year{1995} & \Me{}  Native Mathematics Education, Native Science
+  Teachers Camp, University of Toronto
+}%
+\end{EntriesTableYear}
+\fi
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Research Impact: Selected Citations of My Work}
-
+\ifnum\CVEdition=3
+\clearpage
+\appendix
+\fi
+\ifnum\CVEdition>2
+\section{Appendix A: Selected Citations of My Work}
 \begin{EntriesTableYear}
   \Year{2026} & Asyura, I., Pamungkas, A. S., Linda, L., Munawar, B.,
   \& Iswara, A. (2026).  Hy MAI: An ethno-STEM-based interactive
@@ -2046,7 +2257,7 @@
     in Mathematics Education}, \textit{24}(2), 224--248.  %
   \newline %
   \DOI{10.1080/14794802.2022.2089908} %
-  \\%
+  \\ %
   \Year{2022} & Stavrou, S. G., \& Murphy, M. S. (2022).  Failures
   Indigenising school mathematics: A narrative inquiry.  \textit{The
     Australian Journal of Indigenous Education}, \textit{51}(2).
@@ -2080,7 +2291,6 @@
   \Year{2021} & Schiano, B. A. (2021).  \textit{Redesigning
     Developmental Math to Improve Community College Retention Rates
     and Student Success} [EdD, Centenary University]. %
-  \newline %
   \Website{www.proquest.com/docview/2524205938/abstract/6D9302DD5E3A4935PQ/1} %
   \\ %
   \Year{2021} & Watson, A. (2021).  Mathematics education in
@@ -2164,7 +2374,6 @@
   mathematics: Using the grammatical structures of Mi’kmaq to support
   student learning.  \textit{For the Learning of Mathematics},
   \textit{31}(3), 8--13.  %
-  \newline %
   \Website{flm-journal.org/Articles/2F7403012375137CE62E2DE320F4B.pdf} %
   \\ %
   \Year{2009} & Panina-Beard, N. (2009).  Striving for success:
@@ -2177,11 +2386,10 @@
     Problems of Olympiad Caliber}.  Mathematical Association of
   America.  \Website{bookstore.ams.org/dol-17} %
 \end{EntriesTableYear}
+\fi
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Research Impact: Selected Acknowledgments of My Work}
-
+\ifnum\CVEdition>2
+\section{Appendix B: Selected Acknowledgments of My Work}
 \begin{EntriesTableYear}
   \Year{2026} & Noel, J. (2026, October 26).  Edward Doolittle---Math
   for Everyone.
@@ -2217,7 +2425,6 @@
   \\ %
   \Year{2023} & Crowell, R. (2023b).  Maths plots a course to cultural
   equality.  \textit{Nature}, \textit{614}, 183--186.  %
-  \newline %
   \Website{www.nature.com/articles/d41586-023-00223-w.pdf} %
   \\ %
   \Year{2023} & First Nations University of Canada.  (2023, March 24).
@@ -2268,7 +2475,6 @@
   \Year{2018} & Shultz, L., \& Elfert, M. (2018).  Global Citizenship
   Education in ASPnet Schools: An Ethical Framework for Action.  The
   Canadian Commission for UNESCO’s IdeaLab. %
-  \newline %
   \Website{en.ccunesco.ca/-/media/Files/Unesco/Resources/2018/10/GlobalCitizenshipEducationASPnetSchools-compressed.pdf} %
   \\ %
   \Year{2017} & Acoose, T. D. (2017).  \textit{Some probability
@@ -2278,15 +2484,12 @@
   \\ %
   \Year{2017} & Wilson, K. (2017).  \textit{Surrender no. 40: Draft
     15: A lecture/performance} [Manuscript]. %
-  \newline %
   \Website{ourspace.uregina.ca/server/api/core/bitstreams/90103324-346a-4b91-aa6a-98db289ba3ec/content} %
   \\ %
-
   \Year{2016} & Russell, G. (2016).  \textit{Valued kinds of knowledge
     and ways of knowing in mathematics and the teaching and learning
     of mathematics: A worldview analysis} [PhD in Curriculum Studies,
   University of Saskatchewan]. %
-  \newline %
   \Website{harvest.usask.ca/items/11a8b074-934b-4cb1-ab5a-491a42960462/full} %
   \\ %
   \Year{2001} & Freeman, K. (2001).  \textit{Ojibwe women as adult
@@ -2305,6 +2508,6 @@
     Precise Spectral Asymptotics}.  Springer Science \& Business
   Media. %
 \end{EntriesTableYear}
-
+\fi
 
 \end{document}
