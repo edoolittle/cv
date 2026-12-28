@@ -74,3 +74,31 @@ jobs:
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
 
+
+  links:
+    name: Audit links and DOIs
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cv-editions
+      - name: Prepare link checker
+        run: |
+          python3 -m venv "$RUNNER_TEMP/links"
+          "$RUNNER_TEMP/links/bin/python" -m pip install --only-binary=:all: PyMuPDF==1.26.6
+      - name: Check every edition and summarize findings
+        run: |
+          "$RUNNER_TEMP/links/bin/python" scripts/test_links.py
+          "$RUNNER_TEMP/links/bin/python" scripts/check_links.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cv-link-report
+          path: link-report.md
+          if-no-files-found: error

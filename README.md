@@ -50,6 +50,34 @@ These are visual heuristics for this template. If the fonts, heading sizes,
 19 mm margins or footer position change, revisit the measurements in
 `scripts/check_layout.py` and the examples in `scripts/test_layout.py`.
 
+## Hyperlink and DOI audit
+
+In GitHub Actions, open the **compile-pdf** run summary for a list of
+findings by edition and page. Download **cv-link-report** for the full
+inventory. The **Audit links and DOIs** job runs after a successful build,
+using the three PDFs from that run. Findings are advisory and do not stop
+publication. A failure in the checker itself fails the audit job.
+
+* **Broken** means a malformed destination (including an accidental local
+  file), a malformed DOI, or HTTP 404/410 after a retry. The report
+  distinguishes a DOI the resolver cannot find from a DOI that resolves
+  to a missing publisher page.
+* **Review** covers timeouts, DNS and certificate failures, blocked requests,
+  rate limits, redirect loops and other uncertain responses.
+* **OK** means the final server returned a successful HTTP status. The
+  checker follows redirects and reads response headers. It cannot verify
+  article identity, paywall access, in-page anchors or error pages served
+  with status 200. Email addresses are checked for syntax only.
+
+Identical destinations share one result across all pages. The audit
+contacts the linked sites, including the DOI resolver and publishers,
+without uploading the PDFs. It uses up to 12 workers, two per host.
+
+With the layout dependencies installed, run `make check-links` for the
+same audit locally. Use `LINK_FLAGS=--offline` to check syntax only, or
+`LINK_FLAGS=--strict` to exit unsuccessfully for broken links. The full
+report is written to `link-report.md`.
+
 ## Deployment
 
 Pull requests and pushes to `cv-editions` and `main` build all three PDFs
