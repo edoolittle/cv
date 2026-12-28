@@ -104,7 +104,7 @@
 
 % Configure section titles
 \usepackage[nobottomtitles]{titlesec}
-\renewcommand{\bottomtitlespace}{.16\textheight}
+\renewcommand{\bottomtitlespace}{.12\textheight}
 
 % Fancy header configuration
 \usepackage{fancyhdr}
@@ -161,7 +161,7 @@
   [\titlerule] % text after title
 \titlespacing*{\section}
   {0pt} % left pad
-  {0.1cm} % before
+  {9pt} % before
   {0cm} % after
 
 % Match the natural space above the first row of an entries table.
@@ -176,20 +176,17 @@
 
 % Define a new environment to place all CV entries in a 2-column table.
 % Left column are the dates, right column the entries.
-\newcommand{\TablePad}{\vspace{-0.2cm}}
+\setlength{\LTpre}{6.5pt}
+\setlength{\LTpost}{0pt}
 \NewEnviron{EntriesTableDuration}{
-\TablePad
-\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}@{\hspace{0.02\textwidth}}p{0.86\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}@{\hspace{0.02\textwidth}}>{\raggedright\arraybackslash}p{0.86\textwidth}@{}}
   \BODY
 \end{tabularx}
-\TablePad
 }
 \NewEnviron{EntriesTableYear}{
-\TablePad
-\begin{tabularx}{\textwidth}{@{}p{0.05\textwidth}@{\hspace{0.01\textwidth}}p{0.94\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.05\textwidth}@{\hspace{0.01\textwidth}}>{\raggedright\arraybackslash}p{0.94\textwidth}@{}}
   \BODY
 \end{tabularx}
-\TablePad
 }
 
 % Macros to set the year and duration on the left column
@@ -200,8 +197,10 @@
 
 
 % Macros to add links and mark publications
-\newcommand{\DOI}[1]{\href{https://doi.org/#1}{DOI}}
-\newcommand{\Website}[1]{\href{https://#1}{\ensuremath{\nearrow}}}
+% Keep short link labels with the preceding word, including after a source line break.
+\newcommand{\LinkSpace}{\unskip\nobreak\hspace{0.3em}}
+\newcommand{\DOI}[1]{\LinkSpace\href{https://doi.org/#1}{DOI}}
+\newcommand{\Website}[1]{\LinkSpace\href{https://#1}{\ensuremath{\nearrow}}}
 \newcommand{\Preprint}[1]{Preprint: \href{https://doi.org/#1}{#1}}
 \newcommand{\GitHub}[1]{\href{https://github.com/#1}{#1}}
 \newcommand{\Data}[1]{\href{https://doi.org/#1}{DOI}}
@@ -731,7 +730,6 @@ Amounts refer to project totals. PI = principal investigator. NPI = nominated pr
   Reimagining Authentic Mathematical Tasks for Non-STEM Majors.
   \textit{Canadian Journal of Science, Mathematics and Technology
     Education}, \textit{20}(2), 205--217. %
-  \newline %
   \DOI{10.1007/s42330-020-00084-9} %
 \StandardPlus{%
   \\ %
@@ -825,7 +823,10 @@ Amounts refer to project totals. PI = principal investigator. NPI = nominated pr
 \end{EntriesTableYear}
 
 \ifnum\CVEdition>1
-\clearpage
+% In the standard CV, keep the start of the invited talks together.
+\ifnum\CVEdition=2
+\renewcommand{\arraystretch}{1.45}
+\fi
 \section{Conference Proceedings}
 \begin{EntriesTableYear}
   \Year{2025} & Glanfield, F., Thom, J.~S., Nicol, C., \& \Me{} (2025).  Mathematics education for STEM as place.  In C.~Cornejo,
@@ -974,6 +975,9 @@ My work is cited in studies of
 and Computing also acknowledges my work in
 \href{https://cemc.uwaterloo.ca/resources/problems-with-purpose.php}{\textit{Problems with Purpose}, volume 2} (2024).
 
+\ifnum\CVEdition=2
+\renewcommand{\arraystretch}{1.25}
+\fi
 \section{Invited Talks and Keynotes}
 \begin{EntriesTableYear}
   \Year{2026} & \Me{}
@@ -1590,6 +1594,7 @@ University's Waaban Indigenous Education Program.
 \end{EntriesTableDuration}
 
 \ifnum\CVEdition>1
+\renewcommand{\arraystretch}{1.45}
 \section{Selected Presentations, Workshops, and Other Media}
 \begin{EntriesTableYear}
   \Year{2026} & Fonstad, T., Yost, C., \Me{} \& Herman, D.  The
@@ -1702,7 +1707,6 @@ University's Waaban Indigenous Education Program.
   \MYhref{https://www.yorku.ca/science/mathstats/}{Department of
     Mathematics and Statistics}, \MYhref{https://www.yorku.ca/}{York
     University} %
-  \newline %
   % extremely low quality recording
   \Website{www.youtube.com/watch?v=ptk\_\_Ga43Wg} %
   \\ %
@@ -1988,6 +1992,7 @@ University's Waaban Indigenous Education Program.
 \appendix
 \fi
 \ifnum\CVEdition>2
+\renewcommand{\arraystretch}{1.54}
 \section{Appendix A: Selected Citations of My Work}
 \begin{EntriesTableYear}
   \Year{2026} & Asyura, I., Pamungkas, A. S., Linda, L., Munawar, B.,
@@ -2066,7 +2071,6 @@ University's Waaban Indigenous Education Program.
   education through context and culture: Emerging opportunities and
   pedagogical challenges.  \textit{Journal of Qualitative Research in
     Education}, (46), 129--144. %
-  \newline %
   \DOI{10.54963/jqre.i46.2307} %
   \\ %
   \Year{2026} & Paton, K., Unnithan Kumar, S., \& Sinclair, N. (2026).
@@ -2120,7 +2124,6 @@ University's Waaban Indigenous Education Program.
   of applications and trends of STEM for learning effectiveness — An
   umbrella review based on 22 meta-analyses.  \textit{Educational
     Research Review}, 100712.  %
-  \newline %
   \DOI{10.1016/j.edurev.2025.100712} %
   \\ %
   \Year{2025} & Luke,~A. (2025).  AI and the Deskilling of Teachers’
@@ -2200,7 +2203,6 @@ University's Waaban Indigenous Education Program.
   teaching in lávvues from the perspectives of Indigenous education
   and critical peace education.  \textit{Journal of Peace Education},
   \textit{20}(2), 176--195.  %
-  \newline %
   \DOI{10.1080/17400201.2023.2206731} %
   \\ %
   \Year{2023} & Ortega-Álvarez, R., \& Casas, A. (2023).  Biocultural
@@ -2213,7 +2215,6 @@ University's Waaban Indigenous Education Program.
   Pereyra-Camaal, A., Mejenes-López, S. de M. A., \& Vargas-Soriano,
   J.  (2023).  Conocimiento morfo-anatómico de las aves por mayas
   yucatecos.  \textit{Huitzil}, \textit{24}(1). %
-  \newline %
   \DOI{10.28947/hrmo.2023.24.1.720} %
   \\ %
   \Year{2023} & Stavrou, S. (2023).  Narratives Indigenizing school
@@ -2227,7 +2228,6 @@ University's Waaban Indigenous Education Program.
   in mathematics education research: A systematic review of empirical
   studies.  \textit{Scandinavian Journal of Educational Research},
   \textit{67}(7), 1041--1055. %
-  \newline %
   \DOI{10.1080/00313831.2022.2115132} %
   \\ %
   \Year{2022} & Abreu, S. (2022).  Possible (re)configurings of
@@ -2256,7 +2256,6 @@ University's Waaban Indigenous Education Program.
   Lim, V., Jiang, S., \& Kahn, J. (2022).  Intersectional feminism to
   reenvision mathematical literacies \& precarity.  \textit{Research
     in Mathematics Education}, \textit{24}(2), 224--248.  %
-  \newline %
   \DOI{10.1080/14794802.2022.2089908} %
   \\ %
   \Year{2022} & Stavrou, S. G., \& Murphy, M. S. (2022).  Failures
@@ -2286,7 +2285,6 @@ University's Waaban Indigenous Education Program.
   culture-based school mathematics in action part II: The study’s
   results: what support do teachers need?  \textit{The Mathematics
     Enthusiast}, \textit{18}(1--2), 119--138.  %
-  \newline %
   \DOI{10.54870/1551-3440.1517} %
   \\ %
   \Year{2021} & Schiano, B. A. (2021).  \textit{Redesigning
@@ -2304,7 +2302,6 @@ University's Waaban Indigenous Education Program.
   caution: Resilient to what and responsive to whose culture.
   \textit{Canadian Journal of Science, Mathematics, and Technology
     Education}, \textit{20}(2), 281--287. %
-  \newline %
   \DOI{10.1007/s42330-020-00093-8} %
   \\ %
   \Year{2020} & Aikenhead, G. (2020).  School science and mathematics
@@ -2361,7 +2358,6 @@ University's Waaban Indigenous Education Program.
   directions for teacher professional development.  \textit{Canadian
     Journal of Science, Mathematics and Technology Education},
   \textit{12}(2), 137--159.  %
-  \newline %
   \DOI{10.1080/14926156.2012.679994} %
   \\ %
   \Year{2012} & Wagner, D., \& Lunney Borden, L. (2012).  Aiming for
@@ -2390,6 +2386,8 @@ University's Waaban Indigenous Education Program.
 \fi
 
 \ifnum\CVEdition>2
+\clearpage
+\renewcommand{\arraystretch}{1.15}
 \section{Appendix B: Selected Acknowledgments of My Work}
 \begin{EntriesTableYear}
   \Year{2026} & Noel, J. (2026, October 26).  Edward Doolittle---Math
@@ -2413,7 +2411,6 @@ University's Waaban Indigenous Education Program.
   M. Higgins, \& J. Bazzul (Eds.), \textit{Reimagining Science
     Education in the Anthropocene}, Volume 2 (pp. 389--408).  Springer
   International Publishing.  %
-  \newline %
   \DOI{10.1007/978-3-031-35430-4\_21} %
   \\ %
   \Year{2023} & CEMC. (2023).  \textit{Problems with purpose: Volume
