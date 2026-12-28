@@ -68,6 +68,29 @@ publication. A failure in the checker itself fails the audit job.
   checker follows redirects and reads response headers. It cannot verify
   article identity, paywall access, in-page anchors or error pages served
   with status 200. Email addresses are checked for syntax only.
+* **Verified** means a manual check is on record and the audit returned
+  the same uncertain response. The full report retains these entries and
+  their evidence. The warning list omits them.
+
+### Recording a manual review
+
+Every live run still requests every URL. After checking a destination,
+add one row to `scripts/verified_links.csv` with its exact PDF URL, the
+original review reason (including any DOI prefix, host and HTTP code),
+the date in YYYY-MM-DD format and a short description of the evidence.
+Use plain URLs, e.g. `&` instead of HTML entities. If a result changed,
+omit the appended `(previously: ...)` text. Update an existing row only
+after checking the destination again.
+
+A different URL, review reason, HTTP code or reported host receives no
+exemption. Broken links always appear. Successful requests count as OK.
+The comparison uses the last manually approved result, not the previous
+automated run. Timeout and certificate errors are compared by error type
+and DOI resolution status because the report has no final host for them.
+
+The initial records cover 31 pages, 45 resolved DOIs and four files
+reached in a browser. File access may depend on sign-in. DOI resolution
+does not establish access to the publisher's full text.
 
 Identical destinations share one result across all pages. The audit
 contacts the linked sites, including the DOI resolver and publishers,

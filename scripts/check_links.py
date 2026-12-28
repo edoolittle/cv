@@ -2,6 +2,8 @@
 import argparse
 import collections
 import concurrent.futures
+import csv
+from datetime import date
 import html
 import http.client
 import ipaddress
@@ -148,6 +150,39 @@ def locations(refs):
                      for name, pages in sorted(refs.items()))
 
 
+def load_verified(path=Path(__file__).with_name("verified_links.csv")):
+    """Only explicit human reviews can change this baseline."""
+    verified = {}
+    with path.open(encoding="utf8", newline="") as source:
+        reader = csv.DictReader(source)
+        if reader.fieldnames != ["url", "expected_review", "checked_on", "evidence"]:
+            raise ValueError(f"Invalid review columns in {path}")
+        for row in reader:
+            url = row["url"]
+            if None in row or not all(row.values()) or url in verified:
+                raise ValueError(f"Invalid or duplicate review at {path}:{reader.line_num}")
+            parse(url)
+            date.fromisoformat(row["checked_on"])
+            verified[url] = row
+    return verified
+
+
+def classify(results, verified):
+    """Apply the baseline after network checks, never as a URL skip list."""
+    output = {}
+    for url, (state, detail) in results.items():
+        record = verified.get(url)
+        if record and state in {"review", "broken"}:
+            expected = record["expected_review"]
+            if state == "review" and detail == expected:
+                state = "verified"
+                detail += f" ({record['evidence']}, {record['checked_on']})"
+            else:
+                detail += f" (previously: {expected})"
+        output[url] = (state, detail)
+    return output
+
+
 def report(results, targets):
     counts = collections.Counter(state for state, _ in results.values())
     dois = sum(bool(re.match(r"https?://(?:(?:dx|www)\.)?doi\.org/", url, re.I))
@@ -177,9 +212,11 @@ def main():
     parser.add_argument("--offline", action="store_true", help="check syntax without web requests")
     parser.add_argument("--strict", action="store_true", help="fail on broken links")
     args = parser.parse_args()
+    verified = load_verified()
     targets = collect(map(Path, EDITIONS))
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         results = dict(zip(targets, pool.map(lambda url: check(url, args.offline), targets)))
+    results = classify(results, verified)
     report(results, targets)
     return int(args.strict and any(state == "broken" for state, _ in results.values()))
 

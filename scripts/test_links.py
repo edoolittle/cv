@@ -1,4 +1,5 @@
 """Offline tests of PDF link extraction and HTTP classification."""
+from contextlib import chdir
 import socket
 import ssl
 import tempfile
@@ -8,10 +9,50 @@ from unittest.mock import patch
 
 import pymupdf as pdf
 
-from check_links import check, collect, public_socket
+from check_links import check, classify, collect, load_verified, public_socket, report
 
 DOI = "https://doi.org/10.1234/example"
 SITE = "https://example.org/paper"
+
+
+class ReviewTests(unittest.TestCase):
+    detail = "DOI resolved; example.org HTTP 403"
+    verified = {DOI: {"expected_review": detail, "checked_on": "2026-12-28",
+                      "evidence": "DOI resolved"}}
+
+    @patch("check_links.fetch", side_effect=[(302, SITE), (403, None)])
+    def test_recheck_and_hide_unchanged_warning(self, fetch):
+        results = classify({DOI: check(DOI)}, self.verified)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(results[DOI][0], "verified")
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / "summary.md"
+            with patch.dict("os.environ", GITHUB_STEP_SUMMARY=str(summary)), \
+                    chdir(tmp), patch("builtins.print"):
+                report(results, {DOI: {"cv.pdf": {4}}})
+            self.assertNotIn(DOI, summary.read_text())
+            self.assertIn(DOI, (Path(tmp) / "link-report.md").read_text())
+
+    def test_changed_or_unverified(self):
+        for reason in ["TimeoutError", "DOI resolved; example.org HTTP 503",
+                       "DOI resolved; other.org HTTP 403", "example.org HTTP 403"]:
+            result = classify({DOI: ("review", reason)}, self.verified)
+            self.assertEqual(result[DOI][0], "review")
+            self.assertIn(self.detail, result[DOI][1])
+        other = {DOI + "#section": ("review", self.detail)}
+        self.assertEqual(classify(other, self.verified), other)
+
+    def test_only_review_can_be_suppressed(self):
+        for state in ("broken", "ok", "syntax only"):
+            self.assertEqual(classify({DOI: (state, self.detail)}, self.verified)[DOI][0], state)
+
+    def test_duplicate_review_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.csv"
+            path.write_text("url,expected_review,checked_on,evidence\n" +
+                            f"{SITE},TimeoutError,2026-12-28,Page found\n" * 2)
+            with self.assertRaises(ValueError):
+                load_verified(path)
 
 
 class LinkTests(unittest.TestCase):

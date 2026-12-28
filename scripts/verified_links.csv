@@ -1,0 +1,81 @@
+url,expected_review,checked_on,evidence
+https://arts-sciences.buffalo.edu/indigenous-studies.html,arts-sciences.buffalo.edu HTTP 403,2026-12-28,Page found
+https://arts-sciences.buffalo.edu/indigenous-studies/news-events/storytellers-conference.html,arts-sciences.buffalo.edu HTTP 403,2026-12-28,Page found
+https://doi.org/10.1007/978-3-030-64114-6_6,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-031-13048-9_9,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-031-35430-4_21,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-032-08175-9_12,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-032-08534-4_4,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-032-08534-4_5,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-319-72523-9_7,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-3-319-92390-1,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-94-007-2813-4_5,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-981-95-8473-4_2,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-981-97-2728-5_14,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/978-981-97-2728-5_16,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s10649-021-10090-9,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s10649-026-10485-6,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s10763-025-10587-2,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s11858-023-01498-z,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s11858-024-01602-x,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s42330-020-00084-9,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s42330-020-00093-8,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s42330-020-00096-5,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s42330-020-00115-5,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1007/s42330-025-00398-6,DOI resolved; link.springer.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1038/d41586-023-00223-w,DOI resolved; www.nature.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1038/s41598-025-06476-x,DOI resolved; www.nature.com HTTP 503,2026-12-28,DOI resolved
+https://doi.org/10.1080/00220671.2025.2517265,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/00255572.2026.2705453,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/00313831.2022.2115132,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/14794802.2022.2089908,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/14794802.2022.2090421,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/14926156.2012.679994,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/14926156.2017.1308043,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1080/17400201.2023.2206731,DOI resolved; www.tandfonline.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1108/S1479-368720230000046007,DOI resolved; www.emerald.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.1177/20438206251406736,DOI resolved; journals.sagepub.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.15402/esj.v7i1.70768,DOI resolved; esj.usask.ca HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.18260/1-2-660.1137-46369,DOI resolved; peer.asee.org HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.20507/AlterNative.2016.12.4.6,DOI resolved; journals.sagepub.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.28947/hrmo.2023.24.1.720,DOI resolved; SSLCertVerificationError,2026-12-28,DOI resolved
+https://doi.org/10.2993/0278-0771-37.4.663,DOI resolved; journals.sagepub.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.3390/educsci15091132,DOI resolved; www.mdpi.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.3390/educsci15091154,DOI resolved; www.mdpi.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.3390/educsci15111449,DOI resolved; www.mdpi.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.3390/educsci15111498,DOI resolved; www.mdpi.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.3390/educsci16010052,DOI resolved; www.mdpi.com HTTP 403,2026-12-28,DOI resolved
+https://doi.org/10.3390/educsci16111791,DOI resolved; www.mdpi.com HTTP 403,2026-12-28,DOI resolved
+https://esj.usask.ca/index.php/esj,esj.usask.ca HTTP 403,2026-12-28,Page found
+https://esj.usask.ca/index.php/esj/issue/view/5160,esj.usask.ca HTTP 403,2026-12-28,Page found
+https://harvest.usask.ca/items/11a8b074-934b-4cb1-ab5a-491a42960462/full,harvest.usask.ca HTTP 403,2026-12-28,Page found
+https://link.springer.com/journal/42330/volumes-and-issues/9-3,link.springer.com HTTP 503,2026-12-28,Page found
+https://mathtube.org/lecture/video/native-american-mathematics,TimeoutError,2026-12-28,Page found
+https://orcid.org/0009-0000-2155-8749,orcid.org HTTP 403,2026-12-28,Page found
+https://summer25.cms.math.ca/,TimeoutError,2026-12-28,Page found
+https://tinyurl.com/bddvuupj,fnuniv365-my.sharepoint.com HTTP 403,2026-12-28,File reached
+https://tinyurl.com/division-with-remainder-pptx,fnuniv365-my.sharepoint.com HTTP 403,2026-12-28,File reached
+https://tinyurl.com/indigenous-games-stats-ed-pptx,fnuniv365-my.sharepoint.com HTTP 403,2026-12-28,File reached
+https://tinyurl.com/yjj3tkb8,fnuniv365-my.sharepoint.com HTTP 403,2026-12-28,File reached
+https://urfa.ca/committees/trust-fund,urfa.ca HTTP 403,2026-12-28,Page found
+https://www.birrigai.act.edu.au/,www.birrigai.act.edu.au HTTP 403,2026-12-28,Page found
+https://www.birs.ca/events/2012/5-day-workshops/12w5076/videos/watch/201211210914-Doolittle.html,www.birs.ca HTTP 403,2026-12-28,Page found
+https://www.bloomsbury.com/ca/decolonizing-westernindigenous-dialogues-9781350425200,www.bloomsbury.com HTTP 403,2026-12-28,Page found
+https://www.gg.ca/en/honours/recipients/116-5733,www.gg.ca HTTP 403,2026-12-28,Page found
+https://www.innovation.ca,www.innovation.ca HTTP 403,2026-12-28,Page found
+https://www.innovation.ca/apply-manage-awards/our-review-process,www.innovation.ca HTTP 403,2026-12-28,Page found
+https://www.innovation.ca/projects-results/funded-projects-dashboard?keywords=Doolittle#!list-view,www.innovation.ca HTTP 403,2026-12-28,Page found
+https://www.latrobe.edu.au/,www.latrobe.edu.au HTTP 403,2026-12-28,Page found
+https://www.mdpi.com/journal/education/about?gad_source=1&gad_campaignid=22606032410,www.mdpi.com HTTP 403,2026-12-28,Page found
+https://www.mdpi.com/journal/education/special_issues/THJA7SLWC2,www.mdpi.com HTTP 403,2026-12-28,Page found
+https://www.newcastle.edu.au/,www.newcastle.edu.au HTTP 403,2026-12-28,Page found
+https://www.researchgate.net/publication/392079914_AI_and_the_Deskilling_of_Teachers%27_Work,www.researchgate.net HTTP 403,2026-12-28,Page found
+https://www.suny.edu/campuses/buffalo/,www.suny.edu HTTP 403,2026-12-28,Page found
+https://www.urfa.ca,urfa.ca HTTP 403,2026-12-28,Page found
+https://www.urfa.ca/committees/trust-fund,urfa.ca HTTP 403,2026-12-28,Page found
+https://www.urfa.ca/files/2022-2028-FNUniv-Academic-%E2%80%94-CBA.pdf#page=156,urfa.ca HTTP 403,2026-12-28,Page found
+https://www.uwinnipeg.ca/,www.uwinnipeg.ca HTTP 403,2026-12-28,Page found
+https://www.uwinnipeg.ca/indigenous/weweni/,www.uwinnipeg.ca HTTP 403,2026-12-28,Page found
+https://www.uwinnipeg.ca/indigenous/weweni/weweni-2018/what-is-indigenous-mathematics.html,www.uwinnipeg.ca HTTP 403,2026-12-28,Page found
+https://www2.cms.math.ca/Events/summer25/sessions_scientific#mue,TimeoutError,2026-12-28,Page found
+https://www2.cms.math.ca/Events/winter23/schedule_plenary_prize,TimeoutError,2026-12-28,Page found
