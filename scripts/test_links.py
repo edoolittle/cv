@@ -1,5 +1,6 @@
 """Offline tests of PDF link extraction and HTTP classification."""
 import socket
+import ssl
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,6 +61,10 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(check(SITE)[0], "broken")
         request.side_effect = socket.timeout()
         self.assertEqual(check(SITE)[0], "review")
+
+    @patch("check_links.fetch", side_effect=ssl.SSLCertVerificationError("hostname mismatch"))
+    def test_certificate_failure(self, fetch):
+        self.assertEqual(check(SITE), ("review", "SSLCertVerificationError"))
 
     def test_private_destinations(self):
         for address in ("127.0.0.1", "::1", "169.254.169.254", "10.0.0.1"):

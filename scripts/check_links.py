@@ -135,10 +135,11 @@ def check(url, offline=False):
             return "review", prefix + detail
         except UnicodeError:
             return "review", prefix + "invalid encoding"
-        except ValueError as exc:
-            return ("review" if hop else "broken"), prefix + str(exc)
+        # Certificate verification failures inherit from both OSError and ValueError.
         except (OSError, http.client.HTTPException) as exc:
             return "review", prefix + type(exc).__name__
+        except ValueError as exc:
+            return ("review" if hop else "broken"), prefix + str(exc)
     return "review", "redirect limit exceeded"
 
 
