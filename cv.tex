@@ -164,6 +164,9 @@
   {0.1cm} % before
   {0cm} % after
 
+% Match the natural space above the first row of an entries table.
+\newcommand{\ProseSection}[1]{\section{#1}\nobreak\vspace{10.5pt}}
+
 % Disable number of sections. Use this instead of "section*" so that
 % the sections still appear as PDF bookmarks. Otherwise, would have
 % to add the table of contents entries manually.
@@ -452,12 +455,12 @@ reconciliation in mathematics.
 \end{EntriesTableDuration}
 \fi
 
-\section{Research Interests}
+\ProseSection{Research Interests}
 Indigenous mathematics and mathematics education, mathematical games,
 place-based STEM education, data structures and mathematical analysis.
 
-\section{Research Funding}
-\smallskip Amounts refer to project totals. PI = principal investigator. NPI = nominated principal investigator.\par\medskip
+\ProseSection{Research Funding}
+Amounts refer to project totals. PI = principal investigator. NPI = nominated principal investigator.\par\medskip
 \begin{EntriesTableDuration}
   \Duration{2026}{2027} &
   \textbf{North-South Dialogues of Knowledge: A First Gathering to Build a Transnational Indigenous Research Agenda in the Americas}.  \MYhref{https://sshrc-crsh.canada.ca/en.aspx}{Social Sciences and
@@ -964,7 +967,7 @@ place-based STEM education, data structures and mathematical analysis.
 \end{EntriesTableYear}
 \fi
 
-\section{Research and Scholarly Impact}
+\ProseSection{Research and Scholarly Impact}
 My work is cited in studies of
 \href{https://doi.org/10.37119/ojs2024.v29i2.697}{place-based school mathematics}
 (Stavrou and Murphy, 2024) and
@@ -1210,7 +1213,7 @@ and Computing also acknowledges my work in
 }%
 \end{EntriesTableDuration}
 
-\section{Teaching Innovation and Curriculum Development}
+\ProseSection{Teaching Innovation and Curriculum Development}
 I teach calculus and applied statistics in live online classes and develop
 \href{https://github.com/edoolittle/calculus-1}{open Calculus I materials},
 including lecture slides, problem sets and worked solutions.
