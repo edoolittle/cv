@@ -27,6 +27,29 @@ Keep the first row visible in every edition that includes its table.
 Check page breaks after editing. `make show` opens the full CV on macOS
 or Cygwin and `make clean` removes the three generated PDFs.
 
+## Layout checks
+
+With Tectonic and Python 3.12 available, install the PDF reader in your
+Python environment with `python -m pip install PyMuPDF==1.26.6` and run
+`make check`. This builds all three editions, runs synthetic regression
+tests and inspects every PDF page. There is no fixed page count.
+
+GitHub Actions lists findings by file and page in the run summary.
+Download the **cv-editions** artifact to inspect the pages, even when
+the layout check fails.
+
+* Errors block publication. Examples include isolated DOI or arrow labels,
+  text beyond the margins, empty pages, bad footer numbering, stranded
+  headings, missing rules, spacing outside 7–16 pt below a section rule,
+  and appendices missing or starting partway down a page.
+* Warnings invite visual review without blocking publication. These include
+  possible split entries, unusually wide word spacing, gaps outside 10–22 pt
+  above headings, and more than 150 pt unused above the footer.
+
+These are visual heuristics for this template. If the fonts, heading sizes,
+19 mm margins or footer position change, revisit the measurements in
+`scripts/check_layout.py` and the examples in `scripts/test_layout.py`.
+
 ## Deployment
 
 Pull requests and pushes to `cv-editions` and `main` build all three PDFs

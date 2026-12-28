@@ -6,13 +6,18 @@ TEX = cv.tex cv-standard.tex cv-brief.tex
 PDF = $(patsubst %.tex,%.pdf,$(TEX))
 
 # Rules for building, opening, and cleaning the PDF output
-.PHONY: all show clean add status push pull commit
+.PHONY: all check show clean add status push pull commit
 all: $(PDF)
 
 cv-standard.pdf cv-brief.pdf: cv.tex
 
 %.pdf: %.tex
 	tectonic -X compile $<
+
+PYTHON ?= python
+check: all
+	$(PYTHON) scripts/test_layout.py
+	$(PYTHON) scripts/check_layout.py
 
 show: $(PDF)
 	open $< &> /dev/null || cygstart $<
